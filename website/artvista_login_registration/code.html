@@ -1,0 +1,352 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login &amp; Registration — ARTVISTA</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'warm-white': '#F8F4F1',
+        'dusty-rose': '#D9B8B5',
+        'on-dusty-rose': '#39302F',
+        'burgundy': '#783F4B',
+        'on-burgundy': '#F8F4F1',
+        'terracotta': '#C77C68',
+        'on-terracotta': '#2F2727',
+        'espresso': '#39302F',
+        'light-primary': '#783F4B',
+        'light-on-primary': '#F8F4F1',
+        'light-primary-container': '#D9B8B5',
+        'light-on-primary-container': '#39302F',
+        'light-secondary': '#C77C68',
+        'light-on-secondary': '#2F2727',
+        'light-background': '#F8F4F1',
+        'light-on-background': '#39302F',
+        'light-surface': '#F8F4F1',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F3ECE8',
+        'light-surface-container': '#EDE4DF',
+        'light-on-surface': '#39302F',
+        'light-on-surface-variant': '#665A58',
+        'light-outline': '#766967',
+        'light-outline-variant': '#DDD3CE',
+        'dark-primary': '#D9B8B5',
+        'dark-on-primary': '#39302F',
+        'dark-background': '#1E1918',
+        'dark-on-background': '#F8F4F1',
+        'dark-surface': '#1E1918',
+        'dark-on-surface': '#F8F4F1',
+        'dark-on-surface-variant': '#C9BDBB',
+        'dark-outline': '#8C7F7D',
+        'dark-outline-variant': '#3D3332',
+      },
+      borderRadius: {
+        'none': '0px',
+        'xs': '2px',
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '36px',
+        'page-margin': '64px',
+      },
+      fontFamily: {
+        'display': ['"Cormorant Garamond"', 'sans-serif'],
+        'headline': ['"Cormorant Garamond"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-hero': ['72px', { lineHeight: '76px', letterSpacing: '-1.2px', fontWeight: '500' }],
+        'display-hero-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '500' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-md': ['26px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-sm': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['17px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.8px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '1.4px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-warm-white text-espresso antialiased selection:bg-dusty-rose selection:text-espresso">
+  <div class="min-h-[1024px] grid grid-cols-1 lg:grid-cols-12" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- LEFT PANEL: Contemporary Abstract Painting + Editorial Brand Statement -->
+    <section aria-label="ARTVISTA Editorial Welcome" class="lg:col-span-6 relative min-h-[420px] lg:min-h-[1024px] bg-espresso overflow-hidden flex flex-col justify-between p-gutter-lg lg:p-page-margin" data-stitch-vh="lg:min-h-[1024px]===lg:min-h-screen">
+      <!-- Background Painting -->
+      <img src="images/image_1.png" alt="Contemporary abstract painting in deep burgundy, dusty rose, and warm ivory" class="absolute inset-0 w-full h-full object-cover">
+      <!-- Espresso Gradient Scrim for High-Contrast Editorial Readability -->
+      <div class="absolute inset-0 bg-gradient-to-b from-espresso/85 via-espresso/55 to-espresso/95" aria-hidden="true"></div>
+
+      <!-- Top: Elegant ARTVISTA Logo -->
+      <div class="relative z-10 flex items-center justify-between">
+        <a href="../artvista_homepage_editorial/code.html" class="flex items-center gap-gutter-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-warm-white">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <rect x="2" y="4" width="14" height="16" stroke="#F8F4F1" stroke-width="1.5"></rect>
+            <rect x="8" y="2" width="14" height="16" stroke="#D9B8B5" stroke-width="1.25"></rect>
+          </svg>
+          <span class="font-headline text-headline-md tracking-wider text-warm-white" data-design-text-token="headline-md">ARTVISTA</span>
+        </a>
+        <span class="font-mono text-mono-sm uppercase text-warm-white" data-design-text-token="mono-sm">Contemporary Gallery</span>
+      </div>
+
+      <!-- Bottom: Heading & Subtitle -->
+      <div class="relative z-10 flex flex-col gap-gutter-md max-w-xl pt-gutter-xl">
+        <div class="flex items-center gap-gutter-md">
+          <span class="w-10 h-px bg-dusty-rose inline-block" aria-hidden="true"></span>
+          <span class="font-mono text-mono-sm uppercase text-warm-white" data-design-text-token="mono-sm">Collectors &amp; Independent Studios</span>
+        </div>
+        <h1 class="font-headline text-display-hero-mobile md:text-display-hero text-warm-white text-balance" data-design-text-token="display-hero">
+          Where Creativity Finds Its Home.
+        </h1>
+        <p class="font-body text-body-lg text-warm-white/90 text-pretty" data-design-text-token="body-lg">
+          Join a community where art, imagination and creativity come together.
+        </p>
+      </div>
+    </section>
+
+    <!-- RIGHT PANEL: Authentication Area -->
+    <main class="lg:col-span-6 bg-warm-white flex flex-col justify-between px-gutter-lg sm:px-page-margin py-gutter-xl">
+
+      <!-- Top Utility: Return to Homepage -->
+      <div class="flex items-center justify-between max-w-md w-full mx-auto">
+        <a href="../artvista_homepage_editorial/code.html" class="inline-flex items-center gap-gutter-xs font-label text-label-md text-light-on-surface-variant hover:text-burgundy transition-colors" data-design-text-token="label-md">
+          <span class="material-symbols-outlined" aria-hidden="true">west</span>
+          <span>Return to Homepage</span>
+        </a>
+        <span class="font-mono text-mono-sm uppercase text-light-on-surface-variant" data-design-text-token="mono-sm">Member Access</span>
+      </div>
+
+      <!-- Center: Auth Tabs & Forms -->
+      <div class="max-w-md w-full mx-auto my-gutter-xl flex flex-col gap-gutter-lg">
+
+        <!-- Tabs: LOGIN | CREATE ACCOUNT -->
+        <div role="tablist" aria-label="Authentication Mode" class="grid grid-cols-2 border-b border-light-outline-variant">
+          <button id="tab-login" role="tab" type="button" aria-selected="true" aria-controls="panel-login" onclick="switchAuthTab(&#39;login&#39;)" class="py-gutter-md text-center font-mono text-mono-sm uppercase tracking-wider border-b-2 border-burgundy text-burgundy transition-colors" data-design-text-token="mono-sm">
+            Login
+          </button>
+          <button id="tab-register" role="tab" type="button" aria-selected="false" aria-controls="panel-register" onclick="switchAuthTab(&#39;register&#39;)" class="py-gutter-md text-center font-mono text-mono-sm uppercase tracking-wider border-b-2 border-transparent text-light-on-surface-variant hover:text-espresso transition-colors" data-design-text-token="mono-sm">
+            Create Account
+          </button>
+        </div>
+
+        <!-- LOGIN FORM PANEL -->
+        <div id="panel-login" role="tabpanel" aria-labelledby="tab-login" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-xs p-gutter-lg sm:p-gutter-xl flex flex-col gap-gutter-lg">
+          <div class="flex flex-col gap-1">
+            <h2 class="font-headline text-headline-lg text-burgundy" data-design-text-token="headline-lg">Welcome Back</h2>
+            <p class="font-body text-body-sm text-light-on-surface-variant text-pretty" data-design-text-token="body-sm">
+              Sign in to view your saved artworks, studio listings, and collector orders.
+            </p>
+          </div>
+
+          <form class="flex flex-col gap-gutter-md" onsubmit="return false;">
+            <!-- Email Address -->
+            <div class="flex flex-col gap-1.5">
+              <label for="login-email" class="font-mono text-mono-sm uppercase text-light-on-surface-variant" data-design-text-token="mono-sm">Email Address</label>
+              <input id="login-email" type="email" autocomplete="email" placeholder="ayesha@artvista.pk" class="w-full h-12 px-4 bg-warm-white border border-light-outline-variant rounded-xs font-body text-body-md text-espresso placeholder:text-light-on-surface-variant focus:border-burgundy focus:ring-0 transition-colors">
+            </div>
+
+            <!-- Password -->
+            <div class="flex flex-col gap-1.5">
+              <label for="login-password" class="font-mono text-mono-sm uppercase text-light-on-surface-variant" data-design-text-token="mono-sm">Password</label>
+              <div class="relative flex items-center">
+                <input id="login-password" type="password" autocomplete="current-password" placeholder="Enter your password" class="w-full h-12 pl-4 pr-11 bg-warm-white border border-light-outline-variant rounded-xs font-body text-body-md text-espresso placeholder:text-light-on-surface-variant focus:border-burgundy focus:ring-0 transition-colors">
+                <button type="button" onclick="togglePassword(&#39;login-password&#39;, this)" aria-label="Show password" class="absolute right-3 text-light-on-surface-variant hover:text-burgundy">
+                  <span class="material-symbols-outlined">visibility</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Remember Me & Forgot Password -->
+            <div class="flex items-center justify-between gap-gutter-sm pt-1">
+              <label class="inline-flex items-center gap-2 cursor-pointer">
+                <input type="checkbox" class="w-4 h-4 rounded-xs border-light-outline-variant text-burgundy focus:ring-burgundy bg-warm-white">
+                <span class="font-body text-body-sm text-espresso" data-design-text-token="body-sm">Remember Me</span>
+              </label>
+              <a href="#panel-login" class="font-label text-label-md text-burgundy hover:underline" data-design-text-token="label-md">Forgot Password?</a>
+            </div>
+
+            <!-- Login Button -->
+            <a href="../artvista_my_orders_dashboard/code.html" data-component-id="button-primary-login" data-component-type="button" data-component-variant="primary" class="w-full mt-2 h-12 rounded-xs bg-burgundy text-on-burgundy hover:bg-espresso font-label text-label-lg inline-flex items-center justify-center transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">
+              Login
+            </a>
+          </form>
+
+          <!-- Switch to Register -->
+          <div class="pt-gutter-md border-t border-light-outline-variant text-center">
+            <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+              New to ARTVISTA?
+              <button type="button" onclick="switchAuthTab(&#39;register&#39;)" class="font-label text-label-md text-burgundy hover:underline ml-1" data-design-text-token="label-md">Create an Account</button>
+            </p>
+          </div>
+        </div>
+
+        <!-- REGISTER FORM PANEL -->
+        <div id="panel-register" role="tabpanel" aria-labelledby="tab-register" hidden class="bg-light-surface-container-lowest border border-light-outline-variant rounded-xs p-gutter-lg sm:p-gutter-xl flex flex-col gap-gutter-lg">
+          <div class="flex flex-col gap-1">
+            <h2 class="font-headline text-headline-lg text-burgundy" data-design-text-token="headline-lg">Join ARTVISTA</h2>
+            <p class="font-body text-body-sm text-light-on-surface-variant text-pretty" data-design-text-token="body-sm">
+              Create your collector or independent artist account in moments.
+            </p>
+          </div>
+
+          <form class="flex flex-col gap-gutter-md" onsubmit="return false;">
+            <!-- Full Name -->
+            <div class="flex flex-col gap-1.5">
+              <label for="reg-name" class="font-mono text-mono-sm uppercase text-light-on-surface-variant" data-design-text-token="mono-sm">Full Name</label>
+              <input id="reg-name" type="text" autocomplete="name" placeholder="Ayesha Khan" class="w-full h-12 px-4 bg-warm-white border border-light-outline-variant rounded-xs font-body text-body-md text-espresso placeholder:text-light-on-surface-variant focus:border-burgundy focus:ring-0 transition-colors">
+            </div>
+
+            <!-- Email Address -->
+            <div class="flex flex-col gap-1.5">
+              <label for="reg-email" class="font-mono text-mono-sm uppercase text-light-on-surface-variant" data-design-text-token="mono-sm">Email Address</label>
+              <input id="reg-email" type="email" autocomplete="email" placeholder="name@example.com" class="w-full h-12 px-4 bg-warm-white border border-light-outline-variant rounded-xs font-body text-body-md text-espresso placeholder:text-light-on-surface-variant focus:border-burgundy focus:ring-0 transition-colors">
+            </div>
+
+            <!-- Account Type Dropdown -->
+            <div class="flex flex-col gap-1.5">
+              <label for="reg-role" class="font-mono text-mono-sm uppercase text-light-on-surface-variant" data-design-text-token="mono-sm">Account Type</label>
+              <select id="reg-role" class="w-full h-12 px-4 bg-warm-white border border-light-outline-variant rounded-xs font-body text-body-md text-espresso focus:border-burgundy focus:ring-0 transition-colors">
+                <option value="customer">Customer</option>
+                <option value="artist">Artist</option>
+              </select>
+            </div>
+
+            <!-- Password -->
+            <div class="flex flex-col gap-1.5">
+              <label for="reg-password" class="font-mono text-mono-sm uppercase text-light-on-surface-variant" data-design-text-token="mono-sm">Password</label>
+              <input id="reg-password" type="password" autocomplete="new-password" placeholder="Create a password" class="w-full h-12 px-4 bg-warm-white border border-light-outline-variant rounded-xs font-body text-body-md text-espresso placeholder:text-light-on-surface-variant focus:border-burgundy focus:ring-0 transition-colors">
+            </div>
+
+            <!-- Confirm Password -->
+            <div class="flex flex-col gap-1.5">
+              <label for="reg-confirm" class="font-mono text-mono-sm uppercase text-light-on-surface-variant" data-design-text-token="mono-sm">Confirm Password</label>
+              <input id="reg-confirm" type="password" autocomplete="new-password" placeholder="Re-enter your password" class="w-full h-12 px-4 bg-warm-white border border-light-outline-variant rounded-xs font-body text-body-md text-espresso placeholder:text-light-on-surface-variant focus:border-burgundy focus:ring-0 transition-colors">
+            </div>
+
+            <!-- Create Account Button -->
+            <a href="#panel-register" data-component-id="button-primary-create-account" data-component-type="button" data-component-variant="primary" class="w-full mt-2 h-12 rounded-xs bg-burgundy text-on-burgundy hover:bg-espresso font-label text-label-lg inline-flex items-center justify-center transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">
+              Create Account
+            </a>
+          </form>
+
+          <!-- Switch to Login -->
+          <div class="pt-gutter-md border-t border-light-outline-variant text-center">
+            <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+              Already have an account?
+              <button type="button" onclick="switchAuthTab(&#39;login&#39;)" class="font-label text-label-md text-burgundy hover:underline ml-1" data-design-text-token="label-md">Login</button>
+            </p>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Bottom: Subtle Copyright & Return to Homepage -->
+      <footer class="max-w-md w-full mx-auto pt-gutter-md border-t border-light-outline-variant flex flex-col sm:flex-row items-center justify-between gap-gutter-sm">
+        <p class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">
+          © 2026 ARTVISTA. All rights reserved.
+        </p>
+        <a href="../artvista_homepage_editorial/code.html" class="font-label text-label-md text-burgundy hover:underline" data-design-text-token="label-md">
+          Return to Homepage
+        </a>
+      </footer>
+
+    </main>
+
+  </div>
+
+  <script>
+    function switchAuthTab(mode) {
+      const loginTab = document.getElementById('tab-login');
+      const registerTab = document.getElementById('tab-register');
+      const loginPanel = document.getElementById('panel-login');
+      const registerPanel = document.getElementById('panel-register');
+
+      if (mode === 'register') {
+        loginTab.setAttribute('aria-selected', 'false');
+        loginTab.classList.remove('border-burgundy', 'text-burgundy');
+        loginTab.classList.add('border-transparent', 'text-light-on-surface-variant');
+
+        registerTab.setAttribute('aria-selected', 'true');
+        registerTab.classList.remove('border-transparent', 'text-light-on-surface-variant');
+        registerTab.classList.add('border-burgundy', 'text-burgundy');
+
+        loginPanel.hidden = true;
+        registerPanel.hidden = false;
+      } else {
+        registerTab.setAttribute('aria-selected', 'false');
+        registerTab.classList.remove('border-burgundy', 'text-burgundy');
+        registerTab.classList.add('border-transparent', 'text-light-on-surface-variant');
+
+        loginTab.setAttribute('aria-selected', 'true');
+        loginTab.classList.remove('border-transparent', 'text-light-on-surface-variant');
+        loginTab.classList.add('border-burgundy', 'text-burgundy');
+
+        registerPanel.hidden = true;
+        loginPanel.hidden = false;
+      }
+    }
+
+    function togglePassword(inputId, btn) {
+      const input = document.getElementById(inputId);
+      const icon = btn.querySelector('.material-symbols-outlined');
+      if (input.type === 'password') {
+        input.type = 'text';
+        icon.textContent = 'visibility_off';
+        btn.setAttribute('aria-label', 'Hide password');
+      } else {
+        input.type = 'password';
+        icon.textContent = 'visibility';
+        btn.setAttribute('aria-label', 'Show password');
+      }
+    }
+  </script>
+
+
+</body></html>

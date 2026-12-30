@@ -1,0 +1,531 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your Art Collection — Cart &amp; Order — ARTVISTA</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'warm-white': '#F8F4F1',
+        'dusty-rose': '#D9B8B5',
+        'on-dusty-rose': '#39302F',
+        'burgundy': '#783F4B',
+        'on-burgundy': '#F8F4F1',
+        'terracotta': '#C77C68',
+        'on-terracotta': '#2F2727',
+        'espresso': '#39302F',
+        'light-primary': '#783F4B',
+        'light-on-primary': '#F8F4F1',
+        'light-primary-container': '#D9B8B5',
+        'light-on-primary-container': '#39302F',
+        'light-secondary': '#C77C68',
+        'light-on-secondary': '#2F2727',
+        'light-background': '#F8F4F1',
+        'light-on-background': '#39302F',
+        'light-surface': '#F8F4F1',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F3ECE8',
+        'light-surface-container': '#EDE4DF',
+        'light-on-surface': '#39302F',
+        'light-on-surface-variant': '#665A58',
+        'light-outline': '#766967',
+        'light-outline-variant': '#DDD3CE',
+        'dark-primary': '#D9B8B5',
+        'dark-on-primary': '#39302F',
+        'dark-background': '#1E1918',
+        'dark-on-background': '#F8F4F1',
+        'dark-surface': '#1E1918',
+        'dark-on-surface': '#F8F4F1',
+        'dark-on-surface-variant': '#C9BDBB',
+        'dark-outline': '#8C7F7D',
+        'dark-outline-variant': '#3D3332',
+      },
+      borderRadius: {
+        'none': '0px',
+        'xs': '2px',
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '36px',
+        'page-margin': '64px',
+      },
+      fontFamily: {
+        'display': ['"Cormorant Garamond"', 'sans-serif'],
+        'headline': ['"Cormorant Garamond"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-hero': ['72px', { lineHeight: '76px', letterSpacing: '-1.2px', fontWeight: '500' }],
+        'display-hero-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '500' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-md': ['26px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-sm': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['17px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.8px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '1.4px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-warm-white text-espresso antialiased selection:bg-dusty-rose selection:text-espresso">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Slim Horizontal Navigation Bar (Verbatim Shell Parity) -->
+    <header class="border-b border-light-outline-variant bg-warm-white shrink-0">
+      <div class="max-w-[1440px] mx-auto px-gutter-lg lg:px-page-margin h-20 flex items-center justify-between gap-gutter-lg">
+
+        <!-- Left: ARTVISTA Wordmark with Small Artistic Symbol -->
+        <a href="../artvista_homepage_editorial/code.html" class="flex items-center gap-gutter-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-burgundy">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <rect x="2" y="4" width="14" height="16" stroke="#783F4B" stroke-width="1.5"></rect>
+            <rect x="8" y="2" width="14" height="16" stroke="#C77C68" stroke-width="1.25"></rect>
+          </svg>
+          <span class="font-headline text-headline-md tracking-wider text-burgundy" data-design-text-token="headline-md">ARTVISTA</span>
+        </a>
+
+        <!-- Center: Navigation Links -->
+        <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-gutter-xl">
+          <a href="../artvista_homepage_editorial/code.html" class="font-body text-body-md text-espresso hover:text-burgundy transition-colors duration-state-change ease-state-change" data-design-text-token="body-md">Home</a>
+          <a href="../artvista_explore_gallery/code.html" class="font-body text-body-md text-espresso hover:text-burgundy transition-colors duration-state-change ease-state-change" data-design-text-token="body-md">Explore Gallery</a>
+          <a href="../artvista_artists_directory/code.html" class="font-body text-body-md text-espresso hover:text-burgundy transition-colors duration-state-change ease-state-change" data-design-text-token="body-md">Artists</a>
+          <a href="#about" class="font-body text-body-md text-espresso hover:text-burgundy transition-colors duration-state-change ease-state-change" data-design-text-token="body-md">About</a>
+        </nav>
+
+        <!-- Right: Search, Login, Burgundy Shopping Bag -->
+        <div class="flex items-center gap-gutter-lg">
+          <a href="../artvista_explore_gallery/code.html" data-component-id="button-icon-search" data-component-type="button" data-component-variant="icon" aria-label="Search gallery" class="inline-flex items-center justify-center w-9 h-9 rounded-xs text-espresso hover:text-burgundy transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-burgundy">
+            <span class="material-symbols-outlined">search</span>
+          </a>
+
+          <a href="../artvista_login_registration/code.html" class="font-label text-label-lg text-espresso hover:text-burgundy transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">Login</a>
+
+          <a href="#top" data-component-id="button-icon-bag" data-component-type="button" data-component-variant="icon" aria-label="Shopping bag" class="inline-flex items-center justify-center w-9 h-9 rounded-xs bg-light-surface-container-low text-burgundy transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-burgundy">
+            <span class="material-symbols-outlined" style="font-variation-settings: &#39;FILL&#39; 1;">shopping_bag</span>
+          </a>
+        </div>
+
+      </div>
+    </header>
+
+    <main id="top" class="flex-1">
+
+      <!-- Page Heading -->
+      <section class="max-w-[1440px] mx-auto px-gutter-lg lg:px-page-margin pt-gutter-xl pb-gutter-lg">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md pb-gutter-xl border-b border-light-outline-variant">
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="flex items-center gap-gutter-md">
+              <span class="w-10 h-px bg-terracotta inline-block" aria-hidden="true"></span>
+              <span class="font-mono text-mono-sm uppercase text-light-on-surface-variant" data-design-text-token="mono-sm">Collector Acquisition</span>
+            </div>
+            <h1 class="font-headline text-display-hero-mobile md:text-display-hero text-burgundy text-balance" data-design-text-token="display-hero">
+              Your Art Collection
+            </h1>
+            <p class="font-body text-body-lg text-espresso text-pretty" data-design-text-token="body-lg">
+              Your selected artworks are waiting to find their place.
+            </p>
+          </div>
+          <span id="cart-item-count" class="font-mono text-mono-sm uppercase text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">
+            3 Selected Pieces
+          </span>
+        </div>
+      </section>
+
+      <!-- Main Content Grid: Cart & Customer Form (Left 8 cols) + Order Summary & Confirmation (Right 4 cols) -->
+      <section class="max-w-[1440px] mx-auto px-gutter-lg lg:px-page-margin pb-page-margin">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+
+          <!-- Left Column: Section 1 (Shopping Cart) & Section 3 (Customer Information) -->
+          <div class="lg:col-span-8 flex flex-col gap-gutter-xl">
+
+            <!-- SECTION 1 — SHOPPING CART (3 Horizontal Artwork Cards) -->
+            <section aria-label="Selected Artworks" class="flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between">
+                <h2 class="font-headline text-headline-md text-burgundy" data-design-text-token="headline-md">Selected Artworks</h2>
+                <span class="font-mono text-mono-sm uppercase text-light-on-surface-variant" data-design-text-token="mono-sm">Archival Crating Included</span>
+              </div>
+
+              <div id="cart-items-list" class="flex flex-col gap-gutter-md">
+
+                <!-- Cart Item 1 -->
+                <article data-cart-item data-unit-price="12500" data-qty="1" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-xs p-gutter-md sm:p-gutter-lg flex flex-col sm:flex-row items-start sm:items-center gap-gutter-lg">
+                  <a href="../artvista_artwork_details/code.html" class="w-28 sm:w-32 aspect-[3/4] shrink-0 overflow-hidden bg-light-surface-container border border-light-outline-variant">
+                    <img src="images/image_1.png" alt="The Beauty of Becoming by Ayesha Khan" class="w-full h-full object-cover">
+                  </a>
+
+                  <div class="flex-1 min-w-0 flex flex-col gap-1.5">
+                    <span class="font-mono text-mono-sm uppercase text-light-on-surface-variant" data-design-text-token="mono-sm">Contemporary Abstract · 24 × 36 in</span>
+                    <h3 class="font-headline text-headline-md text-burgundy" data-design-text-token="headline-md">
+                      <a href="../artvista_artwork_details/code.html" class="hover:underline">The Beauty of Becoming</a>
+                    </h3>
+                    <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Ayesha Khan</p>
+                    <p class="font-mono text-mono-md tabular-nums text-espresso mt-1" data-design-text-token="mono-md">PKR 12,500</p>
+                  </div>
+
+                  <div class="w-full sm:w-auto flex sm:flex-col items-center sm:items-end justify-between gap-gutter-md pt-gutter-sm sm:pt-0 border-t sm:border-t-0 border-light-outline-variant">
+                    <!-- Quantity Selector -->
+                    <div class="inline-flex items-center border border-light-outline-variant rounded-xs bg-warm-white">
+                      <button type="button" onclick="updateItemQty(this, -1)" aria-label="Decrease quantity" class="w-9 h-9 inline-flex items-center justify-center text-espresso hover:text-burgundy transition-colors">
+                        <span class="material-symbols-outlined">remove</span>
+                      </button>
+                      <span class="qty-display w-9 text-center font-mono text-mono-md tabular-nums text-espresso" data-design-text-token="mono-md">1</span>
+                      <button type="button" onclick="updateItemQty(this, 1)" aria-label="Increase quantity" class="w-9 h-9 inline-flex items-center justify-center text-espresso hover:text-burgundy transition-colors">
+                        <span class="material-symbols-outlined">add</span>
+                      </button>
+                    </div>
+
+                    <!-- Remove Option -->
+                    <button type="button" onclick="removeCartItem(this)" class="inline-flex items-center gap-1 font-label text-label-md text-light-on-surface-variant hover:text-burgundy transition-colors" data-design-text-token="label-md">
+                      <span class="material-symbols-outlined" aria-hidden="true">delete_outline</span>
+                      <span>Remove</span>
+                    </button>
+                  </div>
+                </article>
+
+                <!-- Cart Item 2 -->
+                <article data-cart-item data-unit-price="24500" data-qty="1" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-xs p-gutter-md sm:p-gutter-lg flex flex-col sm:flex-row items-start sm:items-center gap-gutter-lg">
+                  <a href="../artvista_artwork_details/code.html" class="w-28 sm:w-32 aspect-[3/4] shrink-0 overflow-hidden bg-light-surface-container border border-light-outline-variant">
+                    <img src="images/image_2.png" alt="Whispers in Sienna by Zoya Siddiqui" class="w-full h-full object-cover">
+                  </a>
+
+                  <div class="flex-1 min-w-0 flex flex-col gap-1.5">
+                    <span class="font-mono text-mono-sm uppercase text-light-on-surface-variant" data-design-text-token="mono-sm">Abstract Expressionism · 30 × 40 in</span>
+                    <h3 class="font-headline text-headline-md text-burgundy" data-design-text-token="headline-md">
+                      <a href="../artvista_artwork_details/code.html" class="hover:underline">Whispers in Sienna</a>
+                    </h3>
+                    <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Zoya Siddiqui</p>
+                    <p class="font-mono text-mono-md tabular-nums text-espresso mt-1" data-design-text-token="mono-md">PKR 24,500</p>
+                  </div>
+
+                  <div class="w-full sm:w-auto flex sm:flex-col items-center sm:items-end justify-between gap-gutter-md pt-gutter-sm sm:pt-0 border-t sm:border-t-0 border-light-outline-variant">
+                    <div class="inline-flex items-center border border-light-outline-variant rounded-xs bg-warm-white">
+                      <button type="button" onclick="updateItemQty(this, -1)" aria-label="Decrease quantity" class="w-9 h-9 inline-flex items-center justify-center text-espresso hover:text-burgundy transition-colors">
+                        <span class="material-symbols-outlined">remove</span>
+                      </button>
+                      <span class="qty-display w-9 text-center font-mono text-mono-md tabular-nums text-espresso" data-design-text-token="mono-md">1</span>
+                      <button type="button" onclick="updateItemQty(this, 1)" aria-label="Increase quantity" class="w-9 h-9 inline-flex items-center justify-center text-espresso hover:text-burgundy transition-colors">
+                        <span class="material-symbols-outlined">add</span>
+                      </button>
+                    </div>
+
+                    <button type="button" onclick="removeCartItem(this)" class="inline-flex items-center gap-1 font-label text-label-md text-light-on-surface-variant hover:text-burgundy transition-colors" data-design-text-token="label-md">
+                      <span class="material-symbols-outlined" aria-hidden="true">delete_outline</span>
+                      <span>Remove</span>
+                    </button>
+                  </div>
+                </article>
+
+                <!-- Cart Item 3 -->
+                <article data-cart-item data-unit-price="32000" data-qty="1" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-xs p-gutter-md sm:p-gutter-lg flex flex-col sm:flex-row items-start sm:items-center gap-gutter-lg">
+                  <a href="../artvista_artwork_details/code.html" class="w-28 sm:w-32 aspect-[3/4] shrink-0 overflow-hidden bg-light-surface-container border border-light-outline-variant">
+                    <img src="images/image_3.png" alt="Sunlit Arches by Bilal Mahmood" class="w-full h-full object-cover">
+                  </a>
+
+                  <div class="flex-1 min-w-0 flex flex-col gap-1.5">
+                    <span class="font-mono text-mono-sm uppercase text-light-on-surface-variant" data-design-text-token="mono-sm">Contemporary Architecture · 28 × 36 in</span>
+                    <h3 class="font-headline text-headline-md text-burgundy" data-design-text-token="headline-md">
+                      <a href="../artvista_artwork_details/code.html" class="hover:underline">Sunlit Arches</a>
+                    </h3>
+                    <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Bilal Mahmood</p>
+                    <p class="font-mono text-mono-md tabular-nums text-espresso mt-1" data-design-text-token="mono-md">PKR 32,000</p>
+                  </div>
+
+                  <div class="w-full sm:w-auto flex sm:flex-col items-center sm:items-end justify-between gap-gutter-md pt-gutter-sm sm:pt-0 border-t sm:border-t-0 border-light-outline-variant">
+                    <div class="inline-flex items-center border border-light-outline-variant rounded-xs bg-warm-white">
+                      <button type="button" onclick="updateItemQty(this, -1)" aria-label="Decrease quantity" class="w-9 h-9 inline-flex items-center justify-center text-espresso hover:text-burgundy transition-colors">
+                        <span class="material-symbols-outlined">remove</span>
+                      </button>
+                      <span class="qty-display w-9 text-center font-mono text-mono-md tabular-nums text-espresso" data-design-text-token="mono-md">1</span>
+                      <button type="button" onclick="updateItemQty(this, 1)" aria-label="Increase quantity" class="w-9 h-9 inline-flex items-center justify-center text-espresso hover:text-burgundy transition-colors">
+                        <span class="material-symbols-outlined">add</span>
+                      </button>
+                    </div>
+
+                    <button type="button" onclick="removeCartItem(this)" class="inline-flex items-center gap-1 font-label text-label-md text-light-on-surface-variant hover:text-burgundy transition-colors" data-design-text-token="label-md">
+                      <span class="material-symbols-outlined" aria-hidden="true">delete_outline</span>
+                      <span>Remove</span>
+                    </button>
+                  </div>
+                </article>
+
+              </div>
+            </section>
+
+            <!-- SECTION 3 — CUSTOMER INFORMATION -->
+            <section aria-label="Collector Delivery Details" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-xs p-gutter-lg lg:p-gutter-xl flex flex-col gap-gutter-lg">
+              <div class="flex items-baseline justify-between gap-gutter-md border-b border-light-outline-variant pb-gutter-md">
+                <div class="flex flex-col gap-1">
+                  <span class="font-mono text-mono-sm uppercase text-light-on-surface-variant" data-design-text-token="mono-sm">Collector Details</span>
+                  <h2 class="font-headline text-headline-md text-burgundy" data-design-text-token="headline-md">Delivery &amp; Studio Dispatch Information</h2>
+                </div>
+                <span class="font-mono text-mono-sm uppercase text-light-on-surface-variant" data-design-text-token="mono-sm">Insured Courier</span>
+              </div>
+
+              <form class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg" onsubmit="return false;">
+
+                <!-- Full Name -->
+                <div class="flex flex-col gap-1.5">
+                  <label for="cust-name" class="font-mono text-mono-sm uppercase text-light-on-surface-variant" data-design-text-token="mono-sm">Full Name</label>
+                  <input id="cust-name" type="text" placeholder="e.g. Sara Tariq" class="w-full h-12 px-4 bg-warm-white border border-light-outline-variant rounded-xs font-body text-body-md text-espresso placeholder:text-light-on-surface-variant focus:border-burgundy focus:ring-0 transition-colors">
+                </div>
+
+                <!-- Email Address -->
+                <div class="flex flex-col gap-1.5">
+                  <label for="cust-email" class="font-mono text-mono-sm uppercase text-light-on-surface-variant" data-design-text-token="mono-sm">Email Address</label>
+                  <input id="cust-email" type="email" placeholder="sara@example.com" class="w-full h-12 px-4 bg-warm-white border border-light-outline-variant rounded-xs font-body text-body-md text-espresso placeholder:text-light-on-surface-variant focus:border-burgundy focus:ring-0 transition-colors">
+                </div>
+
+                <!-- Phone Number -->
+                <div class="flex flex-col gap-1.5">
+                  <label for="cust-phone" class="font-mono text-mono-sm uppercase text-light-on-surface-variant" data-design-text-token="mono-sm">Phone Number</label>
+                  <input id="cust-phone" type="tel" placeholder="+92 300 0000000" class="w-full h-12 px-4 bg-warm-white border border-light-outline-variant rounded-xs font-body text-body-md text-espresso placeholder:text-light-on-surface-variant focus:border-burgundy focus:ring-0 transition-colors">
+                </div>
+
+                <!-- City -->
+                <div class="flex flex-col gap-1.5">
+                  <label for="cust-city" class="font-mono text-mono-sm uppercase text-light-on-surface-variant" data-design-text-token="mono-sm">City</label>
+                  <input id="cust-city" type="text" placeholder="Lahore, Karachi, or Islamabad" class="w-full h-12 px-4 bg-warm-white border border-light-outline-variant rounded-xs font-body text-body-md text-espresso placeholder:text-light-on-surface-variant focus:border-burgundy focus:ring-0 transition-colors">
+                </div>
+
+                <!-- Delivery Address -->
+                <div class="md:col-span-2 flex flex-col gap-1.5">
+                  <label for="cust-address" class="font-mono text-mono-sm uppercase text-light-on-surface-variant" data-design-text-token="mono-sm">Delivery Address</label>
+                  <input id="cust-address" type="text" placeholder="Street address, apartment or studio suite" class="w-full h-12 px-4 bg-warm-white border border-light-outline-variant rounded-xs font-body text-body-md text-espresso placeholder:text-light-on-surface-variant focus:border-burgundy focus:ring-0 transition-colors">
+                </div>
+
+                <!-- Additional Notes -->
+                <div class="md:col-span-2 flex flex-col gap-1.5">
+                  <label for="cust-notes" class="font-mono text-mono-sm uppercase text-light-on-surface-variant" data-design-text-token="mono-sm">Additional Notes</label>
+                  <textarea id="cust-notes" rows="3" placeholder="Preferred delivery window, framing note, or gift message..." class="w-full p-4 bg-warm-white border border-light-outline-variant rounded-xs font-body text-body-md text-espresso placeholder:text-light-on-surface-variant focus:border-burgundy focus:ring-0 transition-colors text-pretty"></textarea>
+                </div>
+
+              </form>
+            </section>
+
+          </div>
+
+          <!-- Right Column: Section 2 (Order Summary in Dusty Rose) & Section 4 (Order Confirmation) -->
+          <div class="lg:col-span-4 flex flex-col gap-gutter-lg">
+
+            <!-- SECTION 2 — ORDER SUMMARY (Subtle Dusty Rose Background) -->
+            <section aria-label="Order Summary" class="bg-dusty-rose/35 border border-dusty-rose rounded-xs p-gutter-lg lg:p-gutter-xl flex flex-col gap-gutter-lg">
+              <div class="flex items-center justify-between border-b border-burgundy/20 pb-gutter-md">
+                <h2 class="font-headline text-headline-md text-burgundy" data-design-text-token="headline-md">Order Summary</h2>
+                <span class="w-8 h-px bg-terracotta inline-block" aria-hidden="true"></span>
+              </div>
+
+              <div class="flex flex-col gap-gutter-md">
+                <div class="flex items-center justify-between">
+                  <span class="font-body text-body-md text-espresso" data-design-text-token="body-md">Subtotal</span>
+                  <span id="summary-subtotal" class="font-mono text-mono-md tabular-nums text-espresso" data-design-text-token="mono-md">PKR 69,000</span>
+                </div>
+                <div class="flex items-center justify-between">
+                  <span class="font-body text-body-md text-espresso" data-design-text-token="body-md">Delivery Charges</span>
+                  <span id="summary-delivery" class="font-mono text-mono-md tabular-nums text-espresso" data-design-text-token="mono-md">PKR 1,500</span>
+                </div>
+                <div class="pt-gutter-md border-t border-burgundy/20 flex items-baseline justify-between">
+                  <span class="font-headline text-headline-sm text-burgundy" data-design-text-token="headline-sm">Total Amount</span>
+                  <span id="summary-total" class="font-mono text-headline-sm tabular-nums text-burgundy" data-design-text-token="headline-sm">PKR 70,500</span>
+                </div>
+              </div>
+
+              <a href="../artvista_explore_gallery/code.html" data-component-id="button-outline-continue-shopping" data-component-type="button" data-component-variant="outline" class="w-full h-11 rounded-xs border border-burgundy text-burgundy bg-warm-white hover:bg-burgundy hover:text-on-burgundy font-label text-label-md inline-flex items-center justify-center gap-gutter-xs transition-colors" data-design-text-token="label-md">
+                <span class="material-symbols-outlined" aria-hidden="true">west</span>
+                <span>Continue Shopping</span>
+              </a>
+            </section>
+
+            <!-- SECTION 4 — ORDER CONFIRMATION (No Online Payment Gateway) -->
+            <section aria-label="Order Confirmation" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-xs p-gutter-lg lg:p-gutter-xl flex flex-col gap-gutter-md">
+              <button id="place-order-btn" type="button" onclick="confirmOrder(this)" data-component-id="button-primary-place-order" data-component-type="button" data-component-variant="primary" class="w-full h-14 rounded-xs bg-burgundy text-on-burgundy hover:bg-espresso font-label text-label-lg inline-flex items-center justify-center gap-gutter-sm transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">
+                <span>Place Order</span>
+                <span class="material-symbols-outlined" aria-hidden="true">east</span>
+              </button>
+
+              <p id="order-confirmation-note" class="font-body text-body-sm text-light-on-surface-variant text-center text-pretty" data-design-text-token="body-sm">
+                Thank you for supporting independent artists.
+              </p>
+
+              <div class="pt-gutter-sm border-t border-light-outline-variant flex items-start gap-gutter-sm">
+                <span class="material-symbols-outlined text-burgundy shrink-0" aria-hidden="true">verified</span>
+                <p class="font-body text-body-sm text-light-on-surface-variant text-pretty" data-design-text-token="body-sm">
+                  Each original work ships in protective archival crating with a hand-signed Certificate of Authenticity.
+                </p>
+              </div>
+            </section>
+
+          </div>
+
+        </div>
+      </section>
+
+    </main>
+
+    <!-- SECTION 5 — FOOTER (Verbatim Shell Parity) -->
+    <footer id="about" class="bg-espresso text-warm-white">
+      <div class="max-w-[1440px] mx-auto px-gutter-lg lg:px-page-margin py-gutter-xl lg:py-page-margin">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-xl pb-gutter-xl border-b border-dark-outline-variant">
+
+          <!-- Brand & Short Description -->
+          <div class="md:col-span-5 flex flex-col gap-gutter-md">
+            <a href="../artvista_homepage_editorial/code.html" class="flex items-center gap-gutter-sm">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <rect x="2" y="4" width="14" height="16" stroke="#D9B8B5" stroke-width="1.5"></rect>
+                <rect x="8" y="2" width="14" height="16" stroke="#C77C68" stroke-width="1.25"></rect>
+              </svg>
+              <span class="font-headline text-headline-md tracking-wider text-warm-white" data-design-text-token="headline-md">ARTVISTA</span>
+            </a>
+            <p class="font-body text-body-md text-dark-on-surface-variant max-w-sm" data-design-text-token="body-md">
+              An independent contemporary art gallery connecting thoughtful collectors with original paintings, tactile works, and emerging studio voices.
+            </p>
+          </div>
+
+          <!-- Navigation Columns -->
+          <div class="md:col-span-4 grid grid-cols-2 gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-sm">
+              <h3 class="font-mono text-mono-sm uppercase text-dusty-rose mb-gutter-xs" data-design-text-token="mono-sm">Gallery</h3>
+              <a href="../artvista_explore_gallery/code.html" class="font-body text-body-sm text-warm-white hover:text-dusty-rose transition-colors" data-design-text-token="body-sm">Explore Gallery</a>
+              <a href="../artvista_artists_directory/code.html" class="font-body text-body-sm text-warm-white hover:text-dusty-rose transition-colors" data-design-text-token="body-sm">Discover Artists</a>
+            </div>
+            <div class="flex flex-col gap-gutter-sm">
+              <h3 class="font-mono text-mono-sm uppercase text-dusty-rose mb-gutter-xs" data-design-text-token="mono-sm">Studio</h3>
+              <a href="#about" class="font-body text-body-sm text-warm-white hover:text-dusty-rose transition-colors" data-design-text-token="body-sm">About Us</a>
+              <a href="../artvista_artist_profile_ayesha_khan/code.html" class="font-body text-body-sm text-warm-white hover:text-dusty-rose transition-colors" data-design-text-token="body-sm">Contact</a>
+            </div>
+          </div>
+
+          <!-- Social Media Icons -->
+          <div class="md:col-span-3 flex flex-col gap-gutter-sm md:items-end">
+            <h3 class="font-mono text-mono-sm uppercase text-dusty-rose mb-gutter-xs" data-design-text-token="mono-sm">Follow</h3>
+            <div class="flex items-center gap-gutter-md">
+              <a href="https://www.instagram.com/" aria-label="ARTVISTA on Instagram" class="w-9 h-9 rounded-xs border border-dark-outline-variant flex items-center justify-center text-warm-white hover:border-dusty-rose hover:text-dusty-rose transition-colors">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                  <rect x="2" y="2" width="20" height="20" rx="5"></rect>
+                  <circle cx="12" cy="12" r="4"></circle>
+                  <circle cx="17.5" cy="6.5" r="1"></circle>
+                </svg>
+              </a>
+              <a href="https://www.pinterest.com/" aria-label="ARTVISTA on Pinterest" class="w-9 h-9 rounded-xs border border-dark-outline-variant flex items-center justify-center text-warm-white hover:border-dusty-rose hover:text-dusty-rose transition-colors">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9"></circle>
+                  <path d="M10 17l1.5-6M9.5 11.5c0-1.5 1.2-2.5 2.7-2.5 1.7 0 2.8 1.1 2.8 2.7 0 1.8-1 3.3-2.5 3.3-.8 0-1.4-.4-1.6-1"></path>
+                </svg>
+              </a>
+              <a href="https://x.com/" aria-label="ARTVISTA on X" class="w-9 h-9 rounded-xs border border-dark-outline-variant flex items-center justify-center text-warm-white hover:border-dusty-rose hover:text-dusty-rose transition-colors">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                  <path d="M4 4l16 16M20 4L4 20"></path>
+                </svg>
+              </a>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="pt-gutter-lg flex flex-col sm:flex-row items-center justify-between gap-gutter-md">
+          <p class="font-mono text-mono-sm text-dark-on-surface-variant" data-design-text-token="mono-sm">
+            © 2026 ARTVISTA. All rights reserved.
+          </p>
+          <p class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">
+            Curated Contemporary Art · Lahore &amp; Karachi
+          </p>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    function recalculateCart() {
+      const items = Array.from(document.querySelectorAll('[data-cart-item]'));
+      let subtotal = 0;
+      let totalPieces = 0;
+
+      items.forEach(function (item) {
+        const unit = Number(item.getAttribute('data-unit-price')) || 0;
+        const qty = Number(item.getAttribute('data-qty')) || 1;
+        subtotal += unit * qty;
+        totalPieces += qty;
+      });
+
+      const delivery = items.length > 0 ? 1500 : 0;
+      const total = subtotal + delivery;
+
+      document.getElementById('summary-subtotal').textContent = 'PKR ' + subtotal.toLocaleString('en-US');
+      document.getElementById('summary-delivery').textContent = 'PKR ' + delivery.toLocaleString('en-US');
+      document.getElementById('summary-total').textContent = 'PKR ' + total.toLocaleString('en-US');
+      document.getElementById('cart-item-count').textContent = totalPieces + (totalPieces === 1 ? ' Selected Piece' : ' Selected Pieces');
+    }
+
+    function updateItemQty(btn, delta) {
+      const card = btn.closest('[data-cart-item]');
+      const current = Number(card.getAttribute('data-qty')) || 1;
+      const next = Math.max(1, current + delta);
+      card.setAttribute('data-qty', String(next));
+      card.querySelector('.qty-display').textContent = String(next);
+      recalculateCart();
+    }
+
+    function removeCartItem(btn) {
+      const card = btn.closest('[data-cart-item]');
+      card.remove();
+      recalculateCart();
+    }
+
+    function confirmOrder(btn) {
+      btn.textContent = 'Order Received';
+      btn.disabled = true;
+      document.getElementById('order-confirmation-note').textContent = 'Thank you for supporting independent artists. Our studio concierge will confirm dispatch details shortly.';
+      setTimeout(() => {
+        window.location.href = '../artvista_my_orders_dashboard/code.html';
+      }, 1200);
+    }
+  </script>
+
+
+</body></html>

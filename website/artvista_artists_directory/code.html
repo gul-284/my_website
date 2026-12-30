@@ -1,0 +1,712 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Artists Directory — ARTVISTA</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'warm-white': '#F8F4F1',
+        'dusty-rose': '#D9B8B5',
+        'on-dusty-rose': '#39302F',
+        'burgundy': '#783F4B',
+        'on-burgundy': '#F8F4F1',
+        'terracotta': '#C77C68',
+        'on-terracotta': '#2F2727',
+        'espresso': '#39302F',
+        'light-primary': '#783F4B',
+        'light-on-primary': '#F8F4F1',
+        'light-primary-container': '#D9B8B5',
+        'light-on-primary-container': '#39302F',
+        'light-secondary': '#C77C68',
+        'light-on-secondary': '#2F2727',
+        'light-background': '#F8F4F1',
+        'light-on-background': '#39302F',
+        'light-surface': '#F8F4F1',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F3ECE8',
+        'light-surface-container': '#EDE4DF',
+        'light-on-surface': '#39302F',
+        'light-on-surface-variant': '#665A58',
+        'light-outline': '#766967',
+        'light-outline-variant': '#DDD3CE',
+        'dark-primary': '#D9B8B5',
+        'dark-on-primary': '#39302F',
+        'dark-background': '#1E1918',
+        'dark-on-background': '#F8F4F1',
+        'dark-surface': '#1E1918',
+        'dark-on-surface': '#F8F4F1',
+        'dark-on-surface-variant': '#C9BDBB',
+        'dark-outline': '#8C7F7D',
+        'dark-outline-variant': '#3D3332',
+      },
+      borderRadius: {
+        'none': '0px',
+        'xs': '2px',
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '36px',
+        'page-margin': '64px',
+      },
+      fontFamily: {
+        'display': ['"Cormorant Garamond"', 'sans-serif'],
+        'headline': ['"Cormorant Garamond"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-hero': ['72px', { lineHeight: '76px', letterSpacing: '-1.2px', fontWeight: '500' }],
+        'display-hero-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '500' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-md': ['26px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-sm': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['17px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.8px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '1.4px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-warm-white text-espresso antialiased selection:bg-dusty-rose selection:text-espresso">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Slim Horizontal Navigation Bar (Verbatim Shell Parity) -->
+    <header class="border-b border-light-outline-variant bg-warm-white shrink-0">
+      <div class="max-w-[1440px] mx-auto px-gutter-lg lg:px-page-margin h-20 flex items-center justify-between gap-gutter-lg">
+
+        <!-- Left: ARTVISTA Wordmark with Small Artistic Symbol -->
+        <a href="../artvista_homepage_editorial/code.html" class="flex items-center gap-gutter-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-burgundy">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <rect x="2" y="4" width="14" height="16" stroke="#783F4B" stroke-width="1.5"></rect>
+            <rect x="8" y="2" width="14" height="16" stroke="#C77C68" stroke-width="1.25"></rect>
+          </svg>
+          <span class="font-headline text-headline-md tracking-wider text-burgundy" data-design-text-token="headline-md">ARTVISTA</span>
+        </a>
+
+        <!-- Center: Navigation Links -->
+        <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-gutter-xl">
+          <a href="../artvista_homepage_editorial/code.html" class="font-body text-body-md text-espresso hover:text-burgundy transition-colors duration-state-change ease-state-change" data-design-text-token="body-md">Home</a>
+          <a href="../artvista_explore_gallery/code.html" class="font-body text-body-md text-espresso hover:text-burgundy transition-colors duration-state-change ease-state-change" data-design-text-token="body-md">Explore Gallery</a>
+          <a href="#top" class="font-body text-body-md text-burgundy border-b border-burgundy pb-0.5 transition-colors duration-state-change ease-state-change" data-design-text-token="body-md">Artists</a>
+          <a href="#about" class="font-body text-body-md text-espresso hover:text-burgundy transition-colors duration-state-change ease-state-change" data-design-text-token="body-md">About</a>
+        </nav>
+
+        <!-- Right: Search, Login, Burgundy Shopping Bag -->
+        <div class="flex items-center gap-gutter-lg">
+          <button data-component-id="button-icon-search" data-component-type="button" data-component-variant="icon" type="button" aria-label="Search artists" onclick="document.getElementById(&#39;artist-search&#39;).focus()" class="inline-flex items-center justify-center w-9 h-9 rounded-xs text-espresso hover:text-burgundy transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-burgundy">
+            <span class="material-symbols-outlined">search</span>
+          </button>
+
+          <a href="../artvista_login_registration/code.html" class="font-label text-label-lg text-espresso hover:text-burgundy transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">Login</a>
+
+          <a href="../artvista_cart_order/code.html" data-component-id="button-icon-bag" data-component-type="button" data-component-variant="icon" aria-label="Shopping bag" class="inline-flex items-center justify-center w-9 h-9 rounded-xs text-burgundy hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-burgundy">
+            <span class="material-symbols-outlined">shopping_bag</span>
+          </a>
+        </div>
+
+      </div>
+    </header>
+
+    <main id="top" class="flex-1">
+
+      <!-- Page Hero -->
+      <section class="max-w-[1440px] mx-auto px-gutter-lg lg:px-page-margin pt-gutter-xl pb-gutter-lg">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-end pb-gutter-xl border-b border-light-outline-variant">
+
+          <div class="lg:col-span-7 flex flex-col gap-gutter-sm">
+            <div class="flex items-center gap-gutter-md">
+              <span class="w-10 h-px bg-terracotta inline-block" aria-hidden="true"></span>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant uppercase" data-design-text-token="mono-sm">Curated Studio Roster</span>
+            </div>
+            <h1 class="font-headline text-display-hero-mobile md:text-display-hero text-burgundy text-balance" data-design-text-token="display-hero">
+              The People Behind the Creativity
+            </h1>
+            <p class="font-body text-body-lg text-espresso max-w-2xl text-pretty" data-design-text-token="body-lg">
+              Meet talented artists, explore their stories and discover their unique perspectives.
+            </p>
+          </div>
+
+          <!-- Large Artist Search Field in Hero -->
+          <div class="lg:col-span-5 flex flex-col gap-gutter-sm">
+            <label for="artist-search" class="font-mono text-mono-sm text-light-on-surface-variant uppercase" data-design-text-token="mono-sm">Search the Roster</label>
+            <div class="relative flex items-center">
+              <span class="material-symbols-outlined absolute left-4 text-light-on-surface-variant pointer-events-none" aria-hidden="true">search</span>
+              <input id="artist-search" type="search" placeholder="Search by artist name, studio city, or medium..." oninput="filterArtists()" class="w-full h-14 pl-12 pr-4 bg-light-surface-container-lowest border border-light-outline-variant rounded-xs font-body text-body-md text-espresso placeholder:text-light-on-surface-variant focus:border-burgundy focus:ring-0 transition-colors">
+            </div>
+            <div class="flex items-center justify-between pt-1">
+              <span id="artist-count" class="font-mono text-mono-sm text-light-on-surface-variant uppercase tabular-nums" data-design-text-token="mono-sm">Showing 8 of 8 Artists</span>
+              <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Independent studios across Pakistan</span>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- Filter Section -->
+      <section aria-label="Filter artists" class="max-w-[1440px] mx-auto px-gutter-lg lg:px-page-margin pb-gutter-xl">
+        <div class="bg-light-surface-container-low border border-light-outline-variant rounded-xs p-gutter-lg">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-gutter-md items-end">
+
+            <!-- Specialization Filter -->
+            <div class="lg:col-span-4 flex flex-col gap-1.5">
+              <label for="filter-specialization" class="font-mono text-mono-sm text-light-on-surface-variant uppercase" data-design-text-token="mono-sm">Specialization</label>
+              <select id="filter-specialization" onchange="filterArtists()" class="w-full h-11 px-3 bg-light-surface-container-lowest border border-light-outline-variant rounded-xs font-body text-body-sm text-espresso focus:border-burgundy focus:ring-0 transition-colors">
+                <option value="all">All Specializations</option>
+                <option value="Contemporary Abstract">Contemporary Abstract</option>
+                <option value="Landscapes">Landscapes</option>
+                <option value="Digital &amp; Mixed Media">Digital &amp; Mixed Media</option>
+                <option value="Figurative &amp; Portraits">Figurative &amp; Portraits</option>
+                <option value="Sculptural &amp; Tactile">Sculptural &amp; Tactile</option>
+              </select>
+            </div>
+
+            <!-- Location Filter -->
+            <div class="lg:col-span-3 flex flex-col gap-1.5">
+              <label for="filter-location" class="font-mono text-mono-sm text-light-on-surface-variant uppercase" data-design-text-token="mono-sm">Location</label>
+              <select id="filter-location" onchange="filterArtists()" class="w-full h-11 px-3 bg-light-surface-container-lowest border border-light-outline-variant rounded-xs font-body text-body-sm text-espresso focus:border-burgundy focus:ring-0 transition-colors">
+                <option value="all">All Locations</option>
+                <option value="Karachi">Karachi</option>
+                <option value="Lahore">Lahore</option>
+                <option value="Islamabad">Islamabad</option>
+                <option value="Rawalpindi">Rawalpindi</option>
+              </select>
+            </div>
+
+            <!-- Sort by Popularity -->
+            <div class="lg:col-span-3 flex flex-col gap-1.5">
+              <label for="filter-sort" class="font-mono text-mono-sm text-light-on-surface-variant uppercase" data-design-text-token="mono-sm">Sort By</label>
+              <select id="filter-sort" onchange="filterArtists()" class="w-full h-11 px-3 bg-light-surface-container-lowest border border-light-outline-variant rounded-xs font-body text-body-sm text-espresso focus:border-burgundy focus:ring-0 transition-colors">
+                <option value="popular">Popularity</option>
+                <option value="artworks">Most Artworks</option>
+                <option value="name">Name (A–Z)</option>
+              </select>
+            </div>
+
+            <!-- Clear Filters -->
+            <div class="lg:col-span-2 flex items-center lg:justify-end">
+              <button type="button" onclick="resetArtistFilters()" class="w-full lg:w-auto h-11 px-gutter-md rounded-xs border border-burgundy text-burgundy hover:bg-burgundy hover:text-on-burgundy font-label text-label-md transition-colors duration-state-change ease-state-change" data-design-text-token="label-md">
+                Clear Filters
+              </button>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- Artist Collection: 8 Editorial Magazine Profiles -->
+      <section aria-label="Artist directory" class="max-w-[1440px] mx-auto px-gutter-lg lg:px-page-margin pb-page-margin">
+        <div id="artists-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-xl items-stretch">
+
+          <!-- Artist 1: Ayesha Khan -->
+          <article data-artist-card data-name="Ayesha Khan" data-specialization="Contemporary Abstract" data-location="Karachi" data-artworks="14" data-popular="98" class="group flex flex-col bg-light-surface-container-low border border-light-outline-variant rounded-xs p-gutter-md transition-colors duration-state-change ease-state-change hover:border-burgundy">
+            <div class="relative aspect-[3/4] overflow-hidden bg-dusty-rose/30 mb-gutter-md">
+              <img src="images/image_1.png" alt="Portrait of Ayesha Khan in her Karachi studio" class="w-full h-full object-cover object-top transition-transform duration-state-change ease-state-change group-hover:scale-[1.02]">
+              <span class="absolute bottom-3 left-3 px-2.5 py-1 bg-warm-white border border-light-outline-variant font-mono text-mono-sm uppercase text-espresso tabular-nums" data-design-text-token="mono-sm">
+                14 Artworks
+              </span>
+            </div>
+            <div class="flex flex-col flex-1 justify-between gap-gutter-md">
+              <div class="flex flex-col gap-1.5">
+                <div class="flex items-center justify-between gap-gutter-xs">
+                  <span class="font-mono text-mono-sm uppercase text-light-on-surface-variant" data-design-text-token="mono-sm">Karachi</span>
+                  <span class="w-5 h-px bg-terracotta inline-block" aria-hidden="true"></span>
+                </div>
+                <h2 class="font-headline text-headline-md text-burgundy" data-design-text-token="headline-md">Ayesha Khan</h2>
+                <p class="font-label text-label-md text-espresso" data-design-text-token="label-md">Contemporary Abstract</p>
+                <p class="font-body text-body-sm text-light-on-surface-variant mt-1 text-pretty" data-design-text-token="body-sm">
+                  Explores memory and architectural light through layered burgundy, terracotta, and warm mineral glazes.
+                </p>
+              </div>
+              <div class="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between">
+                <a href="../artvista_artist_profile_ayesha_khan/code.html" data-component-id="button-outline-portfolio-1" data-component-type="button" data-component-variant="outline" class="w-full inline-flex items-center justify-between px-gutter-md py-2.5 rounded-xs border border-burgundy text-burgundy hover:bg-burgundy hover:text-on-burgundy font-label text-label-md transition-colors duration-state-change ease-state-change" data-design-text-token="label-md">
+                  <span>View Portfolio</span>
+                  <span class="material-symbols-outlined" aria-hidden="true">east</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Artist 2: Hamza Qureshi -->
+          <article data-artist-card data-name="Hamza Qureshi" data-specialization="Landscapes" data-location="Lahore" data-artworks="11" data-popular="91" class="group flex flex-col bg-light-surface-container-low border border-light-outline-variant rounded-xs p-gutter-md transition-colors duration-state-change ease-state-change hover:border-burgundy">
+            <div class="relative aspect-[3/4] overflow-hidden bg-dusty-rose/30 mb-gutter-md">
+              <img src="images/image_2.png" alt="Portrait of Hamza Qureshi in his Lahore studio" class="w-full h-full object-cover object-top transition-transform duration-state-change ease-state-change group-hover:scale-[1.02]">
+              <span class="absolute bottom-3 left-3 px-2.5 py-1 bg-warm-white border border-light-outline-variant font-mono text-mono-sm uppercase text-espresso tabular-nums" data-design-text-token="mono-sm">
+                11 Artworks
+              </span>
+            </div>
+            <div class="flex flex-col flex-1 justify-between gap-gutter-md">
+              <div class="flex flex-col gap-1.5">
+                <div class="flex items-center justify-between gap-gutter-xs">
+                  <span class="font-mono text-mono-sm uppercase text-light-on-surface-variant" data-design-text-token="mono-sm">Lahore</span>
+                  <span class="w-5 h-px bg-terracotta inline-block" aria-hidden="true"></span>
+                </div>
+                <h2 class="font-headline text-headline-md text-burgundy" data-design-text-token="headline-md">Hamza Qureshi</h2>
+                <p class="font-label text-label-md text-espresso" data-design-text-token="label-md">Landscapes</p>
+                <p class="font-body text-body-sm text-light-on-surface-variant mt-1 text-pretty" data-design-text-token="body-sm">
+                  Captures atmospheric northern valleys and mist-veiled ridges using restrained earth-toned oil washes.
+                </p>
+              </div>
+              <div class="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between">
+                <a href="../artvista_explore_gallery/code.html" data-component-id="button-outline-portfolio-2" data-component-type="button" data-component-variant="outline" class="w-full inline-flex items-center justify-between px-gutter-md py-2.5 rounded-xs border border-burgundy text-burgundy hover:bg-burgundy hover:text-on-burgundy font-label text-label-md transition-colors duration-state-change ease-state-change" data-design-text-token="label-md">
+                  <span>View Portfolio</span>
+                  <span class="material-symbols-outlined" aria-hidden="true">east</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Artist 3: Nadia Alvi -->
+          <article data-artist-card data-name="Nadia Alvi" data-specialization="Digital &amp; Mixed Media" data-location="Islamabad" data-artworks="18" data-popular="94" class="group flex flex-col bg-light-surface-container-low border border-light-outline-variant rounded-xs p-gutter-md transition-colors duration-state-change ease-state-change hover:border-burgundy">
+            <div class="relative aspect-[3/4] overflow-hidden bg-dusty-rose/30 mb-gutter-md">
+              <img src="images/image_3.png" alt="Portrait of Nadia Alvi in her Islamabad studio" class="w-full h-full object-cover object-top transition-transform duration-state-change ease-state-change group-hover:scale-[1.02]">
+              <span class="absolute bottom-3 left-3 px-2.5 py-1 bg-warm-white border border-light-outline-variant font-mono text-mono-sm uppercase text-espresso tabular-nums" data-design-text-token="mono-sm">
+                18 Artworks
+              </span>
+            </div>
+            <div class="flex flex-col flex-1 justify-between gap-gutter-md">
+              <div class="flex flex-col gap-1.5">
+                <div class="flex items-center justify-between gap-gutter-xs">
+                  <span class="font-mono text-mono-sm uppercase text-light-on-surface-variant" data-design-text-token="mono-sm">Islamabad</span>
+                  <span class="w-5 h-px bg-terracotta inline-block" aria-hidden="true"></span>
+                </div>
+                <h2 class="font-headline text-headline-md text-burgundy" data-design-text-token="headline-md">Nadia Alvi</h2>
+                <p class="font-label text-label-md text-espresso" data-design-text-token="label-md">Digital &amp; Mixed Media</p>
+                <p class="font-body text-body-sm text-light-on-surface-variant mt-1 text-pretty" data-design-text-token="body-sm">
+                  Combines archival cotton-rag printmaking with hand-applied metallic leaf and delicate rose studies.
+                </p>
+              </div>
+              <div class="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between">
+                <a href="../artvista_explore_gallery/code.html" data-component-id="button-outline-portfolio-3" data-component-type="button" data-component-variant="outline" class="w-full inline-flex items-center justify-between px-gutter-md py-2.5 rounded-xs border border-burgundy text-burgundy hover:bg-burgundy hover:text-on-burgundy font-label text-label-md transition-colors duration-state-change ease-state-change" data-design-text-token="label-md">
+                  <span>View Portfolio</span>
+                  <span class="material-symbols-outlined" aria-hidden="true">east</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Artist 4: Zoya Siddiqui -->
+          <article data-artist-card data-name="Zoya Siddiqui" data-specialization="Contemporary Abstract" data-location="Lahore" data-artworks="9" data-popular="89" class="group flex flex-col bg-light-surface-container-low border border-light-outline-variant rounded-xs p-gutter-md transition-colors duration-state-change ease-state-change hover:border-burgundy">
+            <div class="relative aspect-[3/4] overflow-hidden bg-dusty-rose/30 mb-gutter-md">
+              <img src="images/image_4.png" alt="Portrait of Zoya Siddiqui in her Lahore studio" class="w-full h-full object-cover object-top transition-transform duration-state-change ease-state-change group-hover:scale-[1.02]">
+              <span class="absolute bottom-3 left-3 px-2.5 py-1 bg-warm-white border border-light-outline-variant font-mono text-mono-sm uppercase text-espresso tabular-nums" data-design-text-token="mono-sm">
+                9 Artworks
+              </span>
+            </div>
+            <div class="flex flex-col flex-1 justify-between gap-gutter-md">
+              <div class="flex flex-col gap-1.5">
+                <div class="flex items-center justify-between gap-gutter-xs">
+                  <span class="font-mono text-mono-sm uppercase text-light-on-surface-variant" data-design-text-token="mono-sm">Lahore</span>
+                  <span class="w-5 h-px bg-terracotta inline-block" aria-hidden="true"></span>
+                </div>
+                <h2 class="font-headline text-headline-md text-burgundy" data-design-text-token="headline-md">Zoya Siddiqui</h2>
+                <p class="font-label text-label-md text-espresso" data-design-text-token="label-md">Contemporary Abstract</p>
+                <p class="font-body text-body-sm text-light-on-surface-variant mt-1 text-pretty" data-design-text-token="body-sm">
+                  Works with raw sienna pigments and broad palette knives to build tactile, meditative colour fields.
+                </p>
+              </div>
+              <div class="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between">
+                <a href="../artvista_explore_gallery/code.html" data-component-id="button-outline-portfolio-4" data-component-type="button" data-component-variant="outline" class="w-full inline-flex items-center justify-between px-gutter-md py-2.5 rounded-xs border border-burgundy text-burgundy hover:bg-burgundy hover:text-on-burgundy font-label text-label-md transition-colors duration-state-change ease-state-change" data-design-text-token="label-md">
+                  <span>View Portfolio</span>
+                  <span class="material-symbols-outlined" aria-hidden="true">east</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Artist 5: Bilal Mahmood -->
+          <article data-artist-card data-name="Bilal Mahmood" data-specialization="Sculptural &amp; Tactile" data-location="Karachi" data-artworks="16" data-popular="93" class="group flex flex-col bg-light-surface-container-low border border-light-outline-variant rounded-xs p-gutter-md transition-colors duration-state-change ease-state-change hover:border-burgundy">
+            <div class="relative aspect-[3/4] overflow-hidden bg-dusty-rose/30 mb-gutter-md">
+              <img src="images/image_5.png" alt="Portrait of Bilal Mahmood in his Karachi studio" class="w-full h-full object-cover object-top transition-transform duration-state-change ease-state-change group-hover:scale-[1.02]">
+              <span class="absolute bottom-3 left-3 px-2.5 py-1 bg-warm-white border border-light-outline-variant font-mono text-mono-sm uppercase text-espresso tabular-nums" data-design-text-token="mono-sm">
+                16 Artworks
+              </span>
+            </div>
+            <div class="flex flex-col flex-1 justify-between gap-gutter-md">
+              <div class="flex flex-col gap-1.5">
+                <div class="flex items-center justify-between gap-gutter-xs">
+                  <span class="font-mono text-mono-sm uppercase text-light-on-surface-variant" data-design-text-token="mono-sm">Karachi</span>
+                  <span class="w-5 h-px bg-terracotta inline-block" aria-hidden="true"></span>
+                </div>
+                <h2 class="font-headline text-headline-md text-burgundy" data-design-text-token="headline-md">Bilal Mahmood</h2>
+                <p class="font-label text-label-md text-espresso" data-design-text-token="label-md">Sculptural &amp; Tactile</p>
+                <p class="font-body text-body-sm text-light-on-surface-variant mt-1 text-pretty" data-design-text-token="body-sm">
+                  Translates sunlit arches and vernacular brickwork into serene relief paintings and earthen assemblages.
+                </p>
+              </div>
+              <div class="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between">
+                <a href="../artvista_explore_gallery/code.html" data-component-id="button-outline-portfolio-5" data-component-type="button" data-component-variant="outline" class="w-full inline-flex items-center justify-between px-gutter-md py-2.5 rounded-xs border border-burgundy text-burgundy hover:bg-burgundy hover:text-on-burgundy font-label text-label-md transition-colors duration-state-change ease-state-change" data-design-text-token="label-md">
+                  <span>View Portfolio</span>
+                  <span class="material-symbols-outlined" aria-hidden="true">east</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Artist 6: Mehreen Raza -->
+          <article data-artist-card data-name="Mehreen Raza" data-specialization="Figurative &amp; Portraits" data-location="Rawalpindi" data-artworks="12" data-popular="87" class="group flex flex-col bg-light-surface-container-low border border-light-outline-variant rounded-xs p-gutter-md transition-colors duration-state-change ease-state-change hover:border-burgundy">
+            <div class="relative aspect-[3/4] overflow-hidden bg-dusty-rose/30 mb-gutter-md">
+              <img src="images/image_6.png" alt="Portrait of Mehreen Raza in her studio" class="w-full h-full object-cover object-top transition-transform duration-state-change ease-state-change group-hover:scale-[1.02]">
+              <span class="absolute bottom-3 left-3 px-2.5 py-1 bg-warm-white border border-light-outline-variant font-mono text-mono-sm uppercase text-espresso tabular-nums" data-design-text-token="mono-sm">
+                12 Artworks
+              </span>
+            </div>
+            <div class="flex flex-col flex-1 justify-between gap-gutter-md">
+              <div class="flex flex-col gap-1.5">
+                <div class="flex items-center justify-between gap-gutter-xs">
+                  <span class="font-mono text-mono-sm uppercase text-light-on-surface-variant" data-design-text-token="mono-sm">Rawalpindi</span>
+                  <span class="w-5 h-px bg-terracotta inline-block" aria-hidden="true"></span>
+                </div>
+                <h2 class="font-headline text-headline-md text-burgundy" data-design-text-token="headline-md">Mehreen Raza</h2>
+                <p class="font-label text-label-md text-espresso" data-design-text-token="label-md">Figurative &amp; Portraits</p>
+                <p class="font-body text-body-sm text-light-on-surface-variant mt-1 text-pretty" data-design-text-token="body-sm">
+                  Paints intimate character studies in warm ochre and charcoal, celebrating quiet gestures and stillness.
+                </p>
+              </div>
+              <div class="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between">
+                <a href="../artvista_explore_gallery/code.html" data-component-id="button-outline-portfolio-6" data-component-type="button" data-component-variant="outline" class="w-full inline-flex items-center justify-between px-gutter-md py-2.5 rounded-xs border border-burgundy text-burgundy hover:bg-burgundy hover:text-on-burgundy font-label text-label-md transition-colors duration-state-change ease-state-change" data-design-text-token="label-md">
+                  <span>View Portfolio</span>
+                  <span class="material-symbols-outlined" aria-hidden="true">east</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Artist 7: Tariq Mansoor -->
+          <article data-artist-card data-name="Tariq Mansoor" data-specialization="Landscapes" data-location="Islamabad" data-artworks="21" data-popular="96" class="group flex flex-col bg-light-surface-container-low border border-light-outline-variant rounded-xs p-gutter-md transition-colors duration-state-change ease-state-change hover:border-burgundy">
+            <div class="relative aspect-[3/4] overflow-hidden bg-dusty-rose/30 mb-gutter-md">
+              <img src="images/image_7.png" alt="Portrait of Tariq Mansoor in his Islamabad studio" class="w-full h-full object-cover object-top transition-transform duration-state-change ease-state-change group-hover:scale-[1.02]">
+              <span class="absolute bottom-3 left-3 px-2.5 py-1 bg-warm-white border border-light-outline-variant font-mono text-mono-sm uppercase text-espresso tabular-nums" data-design-text-token="mono-sm">
+                21 Artworks
+              </span>
+            </div>
+            <div class="flex flex-col flex-1 justify-between gap-gutter-md">
+              <div class="flex flex-col gap-1.5">
+                <div class="flex items-center justify-between gap-gutter-xs">
+                  <span class="font-mono text-mono-sm uppercase text-light-on-surface-variant" data-design-text-token="mono-sm">Islamabad</span>
+                  <span class="w-5 h-px bg-terracotta inline-block" aria-hidden="true"></span>
+                </div>
+                <h2 class="font-headline text-headline-md text-burgundy" data-design-text-token="headline-md">Tariq Mansoor</h2>
+                <p class="font-label text-label-md text-espresso" data-design-text-token="label-md">Landscapes</p>
+                <p class="font-body text-body-sm text-light-on-surface-variant mt-1 text-pretty" data-design-text-token="body-sm">
+                  Two decades of plein-air oil studies tracing Margalla horizons, golden-hour orchards, and dusk skies.
+                </p>
+              </div>
+              <div class="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between">
+                <a href="../artvista_explore_gallery/code.html" data-component-id="button-outline-portfolio-7" data-component-type="button" data-component-variant="outline" class="w-full inline-flex items-center justify-between px-gutter-md py-2.5 rounded-xs border border-burgundy text-burgundy hover:bg-burgundy hover:text-on-burgundy font-label text-label-md transition-colors duration-state-change ease-state-change" data-design-text-token="label-md">
+                  <span>View Portfolio</span>
+                  <span class="material-symbols-outlined" aria-hidden="true">east</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Artist 8: Sana Farooq -->
+          <article data-artist-card data-name="Sana Farooq" data-specialization="Digital &amp; Mixed Media" data-location="Lahore" data-artworks="15" data-popular="90" class="group flex flex-col bg-light-surface-container-low border border-light-outline-variant rounded-xs p-gutter-md transition-colors duration-state-change ease-state-change hover:border-burgundy">
+            <div class="relative aspect-[3/4] overflow-hidden bg-dusty-rose/30 mb-gutter-md">
+              <img src="images/image_8.png" alt="Portrait of Sana Farooq in her Lahore studio" class="w-full h-full object-cover object-top transition-transform duration-state-change ease-state-change group-hover:scale-[1.02]">
+              <span class="absolute bottom-3 left-3 px-2.5 py-1 bg-warm-white border border-light-outline-variant font-mono text-mono-sm uppercase text-espresso tabular-nums" data-design-text-token="mono-sm">
+                15 Artworks
+              </span>
+            </div>
+            <div class="flex flex-col flex-1 justify-between gap-gutter-md">
+              <div class="flex flex-col gap-1.5">
+                <div class="flex items-center justify-between gap-gutter-xs">
+                  <span class="font-mono text-mono-sm uppercase text-light-on-surface-variant" data-design-text-token="mono-sm">Lahore</span>
+                  <span class="w-5 h-px bg-terracotta inline-block" aria-hidden="true"></span>
+                </div>
+                <h2 class="font-headline text-headline-md text-burgundy" data-design-text-token="headline-md">Sana Farooq</h2>
+                <p class="font-label text-label-md text-espresso" data-design-text-token="label-md">Digital &amp; Mixed Media</p>
+                <p class="font-body text-body-sm text-light-on-surface-variant mt-1 text-pretty" data-design-text-token="body-sm">
+                  Constructs geometric poise and balanced terracotta forms across limited-edition giclée and paper works.
+                </p>
+              </div>
+              <div class="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between">
+                <a href="../artvista_explore_gallery/code.html" data-component-id="button-outline-portfolio-8" data-component-type="button" data-component-variant="outline" class="w-full inline-flex items-center justify-between px-gutter-md py-2.5 rounded-xs border border-burgundy text-burgundy hover:bg-burgundy hover:text-on-burgundy font-label text-label-md transition-colors duration-state-change ease-state-change" data-design-text-token="label-md">
+                  <span>View Portfolio</span>
+                  <span class="material-symbols-outlined" aria-hidden="true">east</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+        </div>
+
+        <!-- Empty Filter State -->
+        <div id="artist-empty-state" hidden class="border border-light-outline-variant bg-light-surface-container-low rounded-xs p-gutter-xl text-center my-gutter-xl">
+          <h3 class="font-headline text-headline-md text-burgundy mb-gutter-sm" data-design-text-token="headline-md">No artists match these filters</h3>
+          <p class="font-body text-body-md text-light-on-surface-variant mb-gutter-md" data-design-text-token="body-md">Try adjusting your search or clearing the active filters to view all studio profiles.</p>
+          <button type="button" onclick="resetArtistFilters()" class="px-gutter-lg py-2.5 rounded-xs bg-burgundy text-on-burgundy font-label text-label-lg hover:bg-espresso transition-colors" data-design-text-token="label-lg">Reset Artist Filters</button>
+        </div>
+      </section>
+
+      <!-- Featured Artist Section -->
+      <section aria-label="Featured artist of the month" class="bg-light-surface-container-low border-y border-light-outline-variant">
+        <div class="max-w-[1440px] mx-auto px-gutter-lg lg:px-page-margin py-page-margin">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl lg:gap-page-margin items-center">
+
+            <!-- Left: Framed Editorial Portrait -->
+            <div class="lg:col-span-5">
+              <div class="relative p-gutter-md bg-dusty-rose rounded-xs">
+                <div class="aspect-[3/4] overflow-hidden bg-warm-white">
+                  <img src="images/image_9.png" alt="Zainab Mirza seated in her sunlit Lahore painting studio" class="w-full h-full object-cover object-top">
+                </div>
+              </div>
+            </div>
+
+            <!-- Right: Editorial Biography -->
+            <div class="lg:col-span-7 flex flex-col gap-gutter-lg">
+              <div class="flex flex-col gap-gutter-sm">
+                <div class="flex items-center gap-gutter-md">
+                  <span class="w-10 h-px bg-terracotta inline-block" aria-hidden="true"></span>
+                  <span class="font-mono text-mono-sm text-light-on-surface-variant uppercase" data-design-text-token="mono-sm">Studio Spotlight · December 2026</span>
+                </div>
+                <h2 class="font-headline text-headline-lg text-burgundy text-balance" data-design-text-token="headline-lg">
+                  Meet This Month&#39;s Featured Artist
+                </h2>
+              </div>
+
+              <div class="border-l-2 border-terracotta pl-gutter-lg flex flex-col gap-gutter-sm">
+                <h3 class="font-headline text-headline-md text-espresso" data-design-text-token="headline-md">Zainab Mirza</h3>
+                <p class="font-mono text-mono-sm uppercase text-light-on-surface-variant" data-design-text-token="mono-sm">
+                  Master Contemporary Painter · Lahore
+                </p>
+              </div>
+
+              <div class="flex flex-col gap-gutter-md max-w-2xl">
+                <p class="font-body text-body-lg text-espresso text-pretty" data-design-text-token="body-lg">
+                  Over fourteen years of studio practice, Zainab Mirza has cultivated a visual language rooted in tactile impasto, natural mineral pigments, and the quiet warmth of afternoon light across heritage courtyards.
+                </p>
+                <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                  Her recent solo series, <em>Quiet Thresholds</em>, pairs deep burgundy underpaintings with translucent dusty-rose glazes—creating large-scale canvases that shift in mood from morning clarity to evening stillness.
+                </p>
+              </div>
+
+              <!-- Studio Metrics -->
+              <div class="grid grid-cols-3 gap-gutter-md py-gutter-md border-y border-light-outline-variant max-w-xl">
+                <div class="flex flex-col gap-0.5">
+                  <span class="font-headline text-headline-md text-burgundy tabular-nums" data-design-text-token="headline-md">28</span>
+                  <span class="font-mono text-mono-sm uppercase text-light-on-surface-variant" data-design-text-token="mono-sm">Works in Archive</span>
+                </div>
+                <div class="flex flex-col gap-0.5">
+                  <span class="font-headline text-headline-md text-burgundy tabular-nums" data-design-text-token="headline-md">14</span>
+                  <span class="font-mono text-mono-sm uppercase text-light-on-surface-variant" data-design-text-token="mono-sm">Years Practice</span>
+                </div>
+                <div class="flex flex-col gap-0.5">
+                  <span class="font-headline text-headline-md text-burgundy tabular-nums" data-design-text-token="headline-md">6</span>
+                  <span class="font-mono text-mono-sm uppercase text-light-on-surface-variant" data-design-text-token="mono-sm">Solo Exhibitions</span>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-gutter-md pt-1">
+                <a href="../artvista_artists_directory/code.html" data-component-id="button-primary-featured-artist" data-component-type="button" data-component-variant="primary" class="inline-flex items-center gap-gutter-sm px-gutter-xl py-3.5 rounded-xs bg-burgundy text-on-burgundy font-label text-label-lg hover:bg-espresso transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">
+                  <span>View Artist Profile</span>
+                  <span class="material-symbols-outlined" aria-hidden="true">east</span>
+                </a>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- Bottom Pagination Section -->
+      <section aria-label="Directory pagination" class="max-w-[1440px] mx-auto px-gutter-lg lg:px-page-margin py-gutter-xl">
+        <nav class="flex flex-col sm:flex-row items-center justify-between gap-gutter-md">
+          <span class="font-mono text-mono-sm text-light-on-surface-variant uppercase tabular-nums" data-design-text-token="mono-sm">Page 1 of 4</span>
+          <div class="flex items-center gap-gutter-sm">
+            <button type="button" disabled class="inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded-xs border border-light-outline-variant text-light-on-surface-variant opacity-50 cursor-not-allowed font-label text-label-md" data-design-text-token="label-md">
+              <span class="material-symbols-outlined" aria-hidden="true">west</span>
+              <span>Previous</span>
+            </button>
+            <button type="button" aria-current="page" class="w-9 h-9 rounded-xs bg-burgundy text-on-burgundy font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">1</button>
+            <button type="button" class="w-9 h-9 rounded-xs border border-light-outline-variant text-espresso hover:border-burgundy font-mono text-mono-sm tabular-nums transition-colors" data-design-text-token="mono-sm">2</button>
+            <button type="button" class="w-9 h-9 rounded-xs border border-light-outline-variant text-espresso hover:border-burgundy font-mono text-mono-sm tabular-nums transition-colors" data-design-text-token="mono-sm">3</button>
+            <button type="button" class="w-9 h-9 rounded-xs border border-light-outline-variant text-espresso hover:border-burgundy font-mono text-mono-sm tabular-nums transition-colors" data-design-text-token="mono-sm">4</button>
+            <button type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded-xs border border-burgundy text-burgundy hover:bg-light-surface-container-low font-label text-label-md transition-colors" data-design-text-token="label-md">
+              <span>Next</span>
+              <span class="material-symbols-outlined" aria-hidden="true">east</span>
+            </button>
+          </div>
+        </nav>
+      </section>
+
+    </main>
+
+    <!-- Sophisticated Dark Espresso Footer (Verbatim Shell Parity) -->
+    <footer id="about" class="bg-espresso text-warm-white">
+      <div class="max-w-[1440px] mx-auto px-gutter-lg lg:px-page-margin py-gutter-xl lg:py-page-margin">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-xl pb-gutter-xl border-b border-dark-outline-variant">
+
+          <!-- Brand & Short Description -->
+          <div class="md:col-span-5 flex flex-col gap-gutter-md">
+            <a href="../artvista_homepage_editorial/code.html" class="flex items-center gap-gutter-sm">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <rect x="2" y="4" width="14" height="16" stroke="#D9B8B5" stroke-width="1.5"></rect>
+                <rect x="8" y="2" width="14" height="16" stroke="#C77C68" stroke-width="1.25"></rect>
+              </svg>
+              <span class="font-headline text-headline-md tracking-wider text-warm-white" data-design-text-token="headline-md">ARTVISTA</span>
+            </a>
+            <p class="font-body text-body-md text-dark-on-surface-variant max-w-sm" data-design-text-token="body-md">
+              An independent contemporary art gallery connecting thoughtful collectors with original paintings, tactile works, and emerging studio voices.
+            </p>
+          </div>
+
+          <!-- Navigation Columns -->
+          <div class="md:col-span-4 grid grid-cols-2 gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-sm">
+              <h3 class="font-mono text-mono-sm uppercase text-dusty-rose mb-gutter-xs" data-design-text-token="mono-sm">Gallery</h3>
+              <a href="../artvista_explore_gallery/code.html" class="font-body text-body-sm text-warm-white hover:text-dusty-rose transition-colors" data-design-text-token="body-sm">Explore Gallery</a>
+              <a href="#top" class="font-body text-body-sm text-warm-white hover:text-dusty-rose transition-colors" data-design-text-token="body-sm">Discover Artists</a>
+            </div>
+            <div class="flex flex-col gap-gutter-sm">
+              <h3 class="font-mono text-mono-sm uppercase text-dusty-rose mb-gutter-xs" data-design-text-token="mono-sm">Studio</h3>
+              <a href="#about" class="font-body text-body-sm text-warm-white hover:text-dusty-rose transition-colors" data-design-text-token="body-sm">About Us</a>
+              <a href="../artvista_artist_profile_ayesha_khan/code.html" class="font-body text-body-sm text-warm-white hover:text-dusty-rose transition-colors" data-design-text-token="body-sm">Contact</a>
+            </div>
+          </div>
+
+          <!-- Social Media Icons -->
+          <div class="md:col-span-3 flex flex-col gap-gutter-sm md:items-end">
+            <h3 class="font-mono text-mono-sm uppercase text-dusty-rose mb-gutter-xs" data-design-text-token="mono-sm">Follow</h3>
+            <div class="flex items-center gap-gutter-md">
+              <a href="https://www.instagram.com/" aria-label="ARTVISTA on Instagram" class="w-9 h-9 rounded-xs border border-dark-outline-variant flex items-center justify-center text-warm-white hover:border-dusty-rose hover:text-dusty-rose transition-colors">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                  <rect x="2" y="2" width="20" height="20" rx="5"></rect>
+                  <circle cx="12" cy="12" r="4"></circle>
+                  <circle cx="17.5" cy="6.5" r="1"></circle>
+                </svg>
+              </a>
+              <a href="https://www.pinterest.com/" aria-label="ARTVISTA on Pinterest" class="w-9 h-9 rounded-xs border border-dark-outline-variant flex items-center justify-center text-warm-white hover:border-dusty-rose hover:text-dusty-rose transition-colors">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9"></circle>
+                  <path d="M10 17l1.5-6M9.5 11.5c0-1.5 1.2-2.5 2.7-2.5 1.7 0 2.8 1.1 2.8 2.7 0 1.8-1 3.3-2.5 3.3-.8 0-1.4-.4-1.6-1"></path>
+                </svg>
+              </a>
+              <a href="https://x.com/" aria-label="ARTVISTA on X" class="w-9 h-9 rounded-xs border border-dark-outline-variant flex items-center justify-center text-warm-white hover:border-dusty-rose hover:text-dusty-rose transition-colors">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                  <path d="M4 4l16 16M20 4L4 20"></path>
+                </svg>
+              </a>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="pt-gutter-lg flex flex-col sm:flex-row items-center justify-between gap-gutter-md">
+          <p class="font-mono text-mono-sm text-dark-on-surface-variant" data-design-text-token="mono-sm">
+            © 2026 ARTVISTA. All rights reserved.
+          </p>
+          <p class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">
+            Curated Contemporary Art · Lahore &amp; Karachi
+          </p>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    function filterArtists() {
+      const query = document.getElementById('artist-search').value.trim().toLowerCase();
+      const spec = document.getElementById('filter-specialization').value;
+      const loc = document.getElementById('filter-location').value;
+      const sort = document.getElementById('filter-sort').value;
+
+      const grid = document.getElementById('artists-grid');
+      const cards = Array.from(grid.querySelectorAll('[data-artist-card]'));
+
+      let visibleCount = 0;
+
+      cards.forEach(function (card) {
+        const name = card.getAttribute('data-name').toLowerCase();
+        const cardSpec = card.getAttribute('data-specialization');
+        const cardLoc = card.getAttribute('data-location');
+
+        const matchesQuery = !query || name.includes(query) || cardSpec.toLowerCase().includes(query) || cardLoc.toLowerCase().includes(query);
+        const matchesSpec = spec === 'all' || cardSpec === spec;
+        const matchesLoc = loc === 'all' || cardLoc === loc;
+
+        if (matchesQuery && matchesSpec && matchesLoc) {
+          card.hidden = false;
+          visibleCount++;
+        } else {
+          card.hidden = true;
+        }
+      });
+
+      cards.sort(function (a, b) {
+        if (sort === 'artworks') {
+          return Number(b.getAttribute('data-artworks')) - Number(a.getAttribute('data-artworks'));
+        }
+        if (sort === 'name') {
+          return a.getAttribute('data-name').localeCompare(b.getAttribute('data-name'));
+        }
+        return Number(b.getAttribute('data-popular')) - Number(a.getAttribute('data-popular'));
+      });
+
+      cards.forEach(function (card) {
+        grid.appendChild(card);
+      });
+
+      document.getElementById('artist-count').textContent = 'Showing ' + visibleCount + ' of ' + cards.length + ' Artists';
+      document.getElementById('artist-empty-state').hidden = visibleCount > 0;
+    }
+
+    function resetArtistFilters() {
+      document.getElementById('artist-search').value = '';
+      document.getElementById('filter-specialization').value = 'all';
+      document.getElementById('filter-location').value = 'all';
+      document.getElementById('filter-sort').value = 'popular';
+      filterArtists();
+    }
+  </script>
+
+
+</body></html>

@@ -1,0 +1,450 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Upload Artwork — Artist Studio — ARTVISTA</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'warm-white': '#F8F4F1',
+        'dusty-rose': '#D9B8B5',
+        'on-dusty-rose': '#39302F',
+        'burgundy': '#783F4B',
+        'on-burgundy': '#F8F4F1',
+        'terracotta': '#C77C68',
+        'on-terracotta': '#2F2727',
+        'espresso': '#39302F',
+        'light-primary': '#783F4B',
+        'light-on-primary': '#F8F4F1',
+        'light-primary-container': '#D9B8B5',
+        'light-on-primary-container': '#39302F',
+        'light-secondary': '#C77C68',
+        'light-on-secondary': '#2F2727',
+        'light-background': '#F8F4F1',
+        'light-on-background': '#39302F',
+        'light-surface': '#F8F4F1',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F3ECE8',
+        'light-surface-container': '#EDE4DF',
+        'light-on-surface': '#39302F',
+        'light-on-surface-variant': '#665A58',
+        'light-outline': '#766967',
+        'light-outline-variant': '#DDD3CE',
+        'dark-primary': '#D9B8B5',
+        'dark-on-primary': '#39302F',
+        'dark-background': '#1E1918',
+        'dark-on-background': '#F8F4F1',
+        'dark-surface': '#1E1918',
+        'dark-on-surface': '#F8F4F1',
+        'dark-on-surface-variant': '#C9BDBB',
+        'dark-outline': '#8C7F7D',
+        'dark-outline-variant': '#3D3332',
+      },
+      borderRadius: {
+        'none': '0px',
+        'xs': '2px',
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '36px',
+        'page-margin': '64px',
+      },
+      fontFamily: {
+        'display': ['"Cormorant Garamond"', 'sans-serif'],
+        'headline': ['"Cormorant Garamond"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-hero': ['72px', { lineHeight: '76px', letterSpacing: '-1.2px', fontWeight: '500' }],
+        'display-hero-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '500' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-md': ['26px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-sm': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['17px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.8px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '1.4px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-warm-white text-espresso antialiased selection:bg-dusty-rose selection:text-espresso">
+  <div class="min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Refined Left Dashboard Sidebar -->
+    <aside aria-label="Artist Studio Navigation" class="w-full lg:w-72 shrink-0 bg-light-surface-container-low border-b lg:border-b-0 lg:border-r border-light-outline-variant flex flex-col justify-between">
+      <div class="flex flex-col">
+
+        <!-- Brand Mark -->
+        <div class="h-20 px-gutter-lg border-b border-light-outline-variant flex items-center justify-between">
+          <a href="../artvista_homepage_editorial/code.html" class="flex items-center gap-gutter-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-burgundy">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <rect x="2" y="4" width="14" height="16" stroke="#783F4B" stroke-width="1.5"></rect>
+              <rect x="8" y="2" width="14" height="16" stroke="#C77C68" stroke-width="1.25"></rect>
+            </svg>
+            <span class="font-headline text-headline-md tracking-wider text-burgundy" data-design-text-token="headline-md">ARTVISTA</span>
+          </a>
+          <span class="font-mono text-mono-sm uppercase text-light-on-surface-variant" data-design-text-token="mono-sm">Studio</span>
+        </div>
+
+        <!-- Signed-in Artist Identity -->
+        <div class="px-gutter-lg py-gutter-lg border-b border-light-outline-variant flex items-center gap-gutter-md">
+          <div class="w-12 h-12 rounded-xs overflow-hidden bg-dusty-rose shrink-0 border border-light-outline-variant">
+            <img src="images/image_1.png" alt="Ayesha Khan" class="w-full h-full object-cover object-top">
+          </div>
+          <div class="flex flex-col min-w-0">
+            <span class="font-headline text-headline-sm text-burgundy" data-design-text-token="headline-sm">Ayesha Khan</span>
+            <span class="font-mono text-mono-sm uppercase text-light-on-surface-variant" data-design-text-token="mono-sm">Lahore Studio</span>
+          </div>
+        </div>
+
+        <!-- Sidebar Navigation Menu -->
+        <nav aria-label="Studio Dashboard" class="p-gutter-md flex flex-col gap-1.5">
+          <a href="#top" class="flex items-center gap-gutter-md px-gutter-md py-3 rounded-xs font-body text-body-md text-espresso hover:bg-light-surface-container hover:text-burgundy transition-colors" data-design-text-token="body-md">
+            <span class="material-symbols-outlined" aria-hidden="true">dashboard</span>
+            <span>Overview</span>
+          </a>
+          <a href="../artvista_explore_gallery/code.html" class="flex items-center gap-gutter-md px-gutter-md py-3 rounded-xs font-body text-body-md text-espresso hover:bg-light-surface-container hover:text-burgundy transition-colors" data-design-text-token="body-md">
+            <span class="material-symbols-outlined" aria-hidden="true">collections</span>
+            <span>My Artworks</span>
+          </a>
+          <a href="#top" aria-current="page" class="flex items-center gap-gutter-md px-gutter-md py-3 rounded-xs bg-burgundy text-on-burgundy font-label text-label-lg transition-colors" data-design-text-token="label-lg">
+            <span class="material-symbols-outlined" aria-hidden="true">add_photo_alternate</span>
+            <span>Upload Artwork</span>
+          </a>
+          <a href="../artvista_artist_profile_ayesha_khan/code.html" class="flex items-center gap-gutter-md px-gutter-md py-3 rounded-xs font-body text-body-md text-espresso hover:bg-light-surface-container hover:text-burgundy transition-colors" data-design-text-token="body-md">
+            <span class="material-symbols-outlined" aria-hidden="true">person</span>
+            <span>My Profile</span>
+          </a>
+          <a href="#top" class="flex items-center gap-gutter-md px-gutter-md py-3 rounded-xs font-body text-body-md text-espresso hover:bg-light-surface-container hover:text-burgundy transition-colors" data-design-text-token="body-md">
+            <span class="material-symbols-outlined" aria-hidden="true">settings</span>
+            <span>Settings</span>
+          </a>
+        </nav>
+
+      </div>
+
+      <!-- Sidebar Footer: Logout -->
+      <div class="p-gutter-md border-t border-light-outline-variant">
+        <a href="../artvista_homepage_editorial/code.html" class="flex items-center gap-gutter-md px-gutter-md py-3 rounded-xs font-body text-body-md text-light-on-surface-variant hover:bg-light-surface-container hover:text-burgundy transition-colors" data-design-text-token="body-md">
+          <span class="material-symbols-outlined" aria-hidden="true">logout</span>
+          <span>Logout</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Dashboard Workspace -->
+    <div id="top" class="flex-1 flex flex-col min-w-0">
+
+      <!-- Top Studio Utility Bar -->
+      <header class="h-20 px-gutter-lg lg:px-page-margin border-b border-light-outline-variant bg-warm-white flex items-center justify-between gap-gutter-md shrink-0">
+        <div class="flex items-center gap-gutter-md">
+          <span class="w-8 h-px bg-terracotta inline-block" aria-hidden="true"></span>
+          <span class="font-mono text-mono-sm uppercase text-light-on-surface-variant" data-design-text-token="mono-sm">Studio Submissions · New Listing</span>
+        </div>
+        <div class="flex items-center gap-gutter-lg">
+          <a href="../artvista_explore_gallery/code.html" class="inline-flex items-center gap-gutter-xs font-label text-label-md text-burgundy hover:underline" data-design-text-token="label-md">
+            <span>View Live Gallery</span>
+            <span class="material-symbols-outlined" aria-hidden="true">north_east</span>
+          </a>
+        </div>
+      </header>
+
+      <main class="flex-1 px-gutter-lg lg:px-page-margin py-gutter-xl max-w-[1160px] w-full mx-auto flex flex-col gap-gutter-xl">
+
+        <!-- Main Header -->
+        <section aria-label="Page Header" class="flex flex-col gap-gutter-sm pb-gutter-lg border-b border-light-outline-variant">
+          <h1 class="font-headline text-display-hero-mobile md:text-display-hero text-burgundy text-balance" data-design-text-token="display-hero">
+            Share Your Creativity
+          </h1>
+          <p class="font-body text-body-lg text-espresso text-pretty" data-design-text-token="body-lg">
+            Give your artwork a place to shine in our gallery.
+          </p>
+        </section>
+
+        <!-- Two-Column Workspace: Left (Upload + Form) & Right (Live Gallery Preview + Helpful Info) -->
+        <div class="grid grid-cols-1 xl:grid-cols-12 gap-gutter-xl items-start">
+
+          <!-- Left Column: Section 1 (Upload Image) & Section 2 (Artwork Information) -->
+          <div class="xl:col-span-8 flex flex-col gap-gutter-xl">
+
+            <!-- SECTION 1 — UPLOAD IMAGE -->
+            <section aria-label="Upload Artwork Image" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-xs p-gutter-lg lg:p-gutter-xl flex flex-col gap-gutter-lg">
+              <div class="flex items-baseline justify-between gap-gutter-md border-b border-light-outline-variant pb-gutter-md">
+                <div class="flex flex-col gap-1">
+                  <span class="font-mono text-mono-sm uppercase text-light-on-surface-variant" data-design-text-token="mono-sm">Step 01</span>
+                  <h2 class="font-headline text-headline-md text-burgundy" data-design-text-token="headline-md">Artwork Photography</h2>
+                </div>
+                <span class="font-mono text-mono-sm text-light-on-surface-variant uppercase" data-design-text-token="mono-sm">Required</span>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-lg items-stretch">
+                <!-- Drag and Drop Area -->
+                <div id="drop-zone" class="md:col-span-7 border-2 border-dashed border-dusty-rose bg-light-surface-container-low rounded-xs p-gutter-xl flex flex-col items-center justify-center text-center gap-gutter-md transition-colors hover:border-burgundy">
+                  <div class="w-14 h-14 rounded-full bg-warm-white border border-light-outline-variant flex items-center justify-center text-burgundy">
+                    <span class="material-symbols-outlined" aria-hidden="true">cloud_upload</span>
+                  </div>
+                  <div class="flex flex-col gap-1">
+                    <p class="font-headline text-headline-sm text-espresso" data-design-text-token="headline-sm">
+                      Drag and drop your artwork image here
+                    </p>
+                    <p class="font-body text-body-sm text-light-on-surface-variant text-pretty" data-design-text-token="body-sm">
+                      Natural, even daylight without glare helps collectors appreciate texture and pigment.
+                    </p>
+                  </div>
+
+                  <input id="artwork-file-input" type="file" accept="image/jpeg,image/png,image/webp" class="hidden" onchange="handleFileSelect(this)">
+                  <button type="button" onclick="document.getElementById(&#39;artwork-file-input&#39;).click()" data-component-id="button-outline-browse-files" data-component-type="button" data-component-variant="outline" class="inline-flex items-center gap-gutter-sm px-gutter-lg py-2.5 rounded-xs border border-burgundy text-burgundy bg-warm-white hover:bg-burgundy hover:text-on-burgundy font-label text-label-md transition-colors" data-design-text-token="label-md">
+                    <span class="material-symbols-outlined" aria-hidden="true">folder_open</span>
+                    <span>Browse Files</span>
+                  </button>
+
+                  <p class="font-mono text-mono-sm text-light-on-surface-variant uppercase" data-design-text-token="mono-sm">
+                    Supported: JPG, PNG, WEBP · Max 25 MB
+                  </p>
+                </div>
+
+                <!-- Image Preview Thumbnail Box -->
+                <div class="md:col-span-5 bg-light-surface-container-low border border-light-outline-variant rounded-xs p-gutter-md flex flex-col justify-between gap-gutter-md">
+                  <div class="flex items-center justify-between">
+                    <span class="font-mono text-mono-sm uppercase text-light-on-surface-variant" data-design-text-token="mono-sm">Uploaded Preview</span>
+                    <span id="upload-status-badge" class="px-2 py-0.5 bg-dusty-rose text-espresso font-mono text-mono-sm uppercase rounded-xs" data-design-text-token="mono-sm">Ready</span>
+                  </div>
+                  <div class="aspect-[3/4] overflow-hidden bg-warm-white border border-light-outline-variant">
+                    <img id="upload-preview-img" src="images/image_2.png" alt="Uploaded artwork preview" class="w-full h-full object-cover">
+                  </div>
+                  <div class="flex items-center justify-between gap-2">
+                    <span id="upload-filename" class="font-mono text-mono-sm text-espresso truncate" data-design-text-token="mono-sm">whispers_sienna_hi_res.jpg</span>
+                    <button type="button" onclick="document.getElementById(&#39;artwork-file-input&#39;).click()" class="font-label text-label-md text-burgundy hover:underline shrink-0" data-design-text-token="label-md">Replace</button>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- SECTION 2 — ARTWORK INFORMATION -->
+            <section aria-label="Artwork Information Form" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-xs p-gutter-lg lg:p-gutter-xl flex flex-col gap-gutter-lg">
+              <div class="flex items-baseline justify-between gap-gutter-md border-b border-light-outline-variant pb-gutter-md">
+                <div class="flex flex-col gap-1">
+                  <span class="font-mono text-mono-sm uppercase text-light-on-surface-variant" data-design-text-token="mono-sm">Step 02</span>
+                  <h2 class="font-headline text-headline-md text-burgundy" data-design-text-token="headline-md">Artwork Information</h2>
+                </div>
+                <span class="font-mono text-mono-sm text-light-on-surface-variant uppercase" data-design-text-token="mono-sm">Catalog Details</span>
+              </div>
+
+              <form class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg" onsubmit="return false;">
+
+                <!-- Artwork Title -->
+                <div class="md:col-span-2 flex flex-col gap-1.5">
+                  <label for="input-title" class="font-mono text-mono-sm uppercase text-light-on-surface-variant" data-design-text-token="mono-sm">Artwork Title</label>
+                  <input id="input-title" type="text" value="Whispers in Sienna" oninput="syncPreview()" placeholder="e.g. The Beauty of Becoming" class="w-full h-12 px-4 bg-warm-white border border-light-outline-variant rounded-xs font-body text-body-md text-espresso focus:border-burgundy focus:ring-0 transition-colors">
+                </div>
+
+                <!-- Artwork Description -->
+                <div class="md:col-span-2 flex flex-col gap-1.5">
+                  <label for="input-description" class="font-mono text-mono-sm uppercase text-light-on-surface-variant" data-design-text-token="mono-sm">Artwork Description</label>
+                  <textarea id="input-description" rows="4" placeholder="Describe the inspiration, colour palette, and story behind this piece..." class="w-full p-4 bg-warm-white border border-light-outline-variant rounded-xs font-body text-body-md text-espresso focus:border-burgundy focus:ring-0 transition-colors text-pretty">A warm contemporary composition layered with sweeping sienna, dusty rose, and muted terracotta glazes. Hand-painted on archival stretched linen canvas.</textarea>
+                </div>
+
+                <!-- Category -->
+                <div class="flex flex-col gap-1.5">
+                  <label for="input-category" class="font-mono text-mono-sm uppercase text-light-on-surface-variant" data-design-text-token="mono-sm">Category</label>
+                  <select id="input-category" onchange="syncPreview()" class="w-full h-12 px-4 bg-warm-white border border-light-outline-variant rounded-xs font-body text-body-md text-espresso focus:border-burgundy focus:ring-0 transition-colors">
+                    <option value="Abstract" selected>Contemporary Abstract</option>
+                    <option value="Contemporary">Contemporary Art</option>
+                    <option value="Portrait">Portraits</option>
+                    <option value="Landscape">Landscapes</option>
+                    <option value="Digital">Digital Art</option>
+                    <option value="Mixed Media">Mixed Media</option>
+                  </select>
+                </div>
+
+                <!-- Price in PKR -->
+                <div class="flex flex-col gap-1.5">
+                  <label for="input-price" class="font-mono text-mono-sm uppercase text-light-on-surface-variant" data-design-text-token="mono-sm">Price in PKR</label>
+                  <div class="relative flex items-center">
+                    <span class="absolute left-4 font-mono text-mono-sm text-light-on-surface-variant pointer-events-none" data-design-text-token="mono-sm">PKR</span>
+                    <input id="input-price" type="number" value="24500" min="500" step="500" oninput="syncPreview()" class="w-full h-12 pl-14 pr-4 bg-warm-white border border-light-outline-variant rounded-xs font-mono text-mono-md tabular-nums text-espresso focus:border-burgundy focus:ring-0 transition-colors">
+                  </div>
+                </div>
+
+                <!-- Dimensions -->
+                <div class="flex flex-col gap-1.5">
+                  <label for="input-dimensions" class="font-mono text-mono-sm uppercase text-light-on-surface-variant" data-design-text-token="mono-sm">Dimensions</label>
+                  <input id="input-dimensions" type="text" value="24 × 36 inches" placeholder="e.g. 24 × 36 inches" class="w-full h-12 px-4 bg-warm-white border border-light-outline-variant rounded-xs font-body text-body-md text-espresso focus:border-burgundy focus:ring-0 transition-colors">
+                </div>
+
+                <!-- Medium / Material -->
+                <div class="flex flex-col gap-1.5">
+                  <label for="input-medium" class="font-mono text-mono-sm uppercase text-light-on-surface-variant" data-design-text-token="mono-sm">Medium / Material</label>
+                  <input id="input-medium" type="text" value="Acrylic &amp; Mineral Pigment on Canvas" placeholder="e.g. Oil on Linen Canvas" class="w-full h-12 px-4 bg-warm-white border border-light-outline-variant rounded-xs font-body text-body-md text-espresso focus:border-burgundy focus:ring-0 transition-colors">
+                </div>
+
+                <!-- Availability -->
+                <div class="md:col-span-2 flex flex-col gap-1.5">
+                  <label for="input-availability" class="font-mono text-mono-sm uppercase text-light-on-surface-variant" data-design-text-token="mono-sm">Availability</label>
+                  <select id="input-availability" class="w-full h-12 px-4 bg-warm-white border border-light-outline-variant rounded-xs font-body text-body-md text-espresso focus:border-burgundy focus:ring-0 transition-colors">
+                    <option value="available" selected>Original 1 of 1 — Available &amp; Ready to Ship</option>
+                    <option value="framed">Original 1 of 1 — Framed in Studio</option>
+                    <option value="edition">Limited Archival Edition</option>
+                  </select>
+                </div>
+
+              </form>
+            </section>
+
+            <!-- BOTTOM ACTIONS -->
+            <section aria-label="Submission Actions" class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-gutter-md pt-gutter-sm">
+              <span id="action-feedback" class="font-mono text-mono-sm uppercase text-light-on-surface-variant" data-design-text-token="mono-sm">
+                Unsaved studio changes ready
+              </span>
+              <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-gutter-md shrink-0">
+                <button type="button" onclick="handleAction(&#39;draft&#39;)" data-component-id="button-outline-save-draft" data-component-type="button" data-component-variant="outline" class="px-gutter-lg py-3 rounded-xs border border-burgundy text-burgundy hover:bg-light-surface-container-low font-label text-label-md transition-colors shrink-0" data-design-text-token="label-md">
+                  Save as Draft
+                </button>
+                <button type="button" onclick="handleAction(&#39;publish&#39;)" data-component-id="button-primary-publish-artwork" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-xs bg-burgundy text-on-burgundy hover:bg-espresso font-label text-label-md transition-colors shrink-0" data-design-text-token="label-md">
+                  <span>Publish Artwork</span>
+                  <span class="material-symbols-outlined" aria-hidden="true">east</span>
+                </button>
+              </div>
+            </section>
+
+          </div>
+
+          <!-- Right Column: Section 3 (Explore Gallery Preview Card) & Helpful Info Panel -->
+          <div class="xl:col-span-4 flex flex-col gap-gutter-xl">
+
+            <!-- SECTION 3 — ARTWORK PREVIEW -->
+            <section aria-label="Explore Gallery Preview" class="bg-light-surface-container-low border border-light-outline-variant rounded-xs p-gutter-lg flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-mono-sm uppercase text-light-on-surface-variant" data-design-text-token="mono-sm">Live Gallery Preview</span>
+                <span class="w-6 h-px bg-terracotta inline-block" aria-hidden="true"></span>
+              </div>
+
+              <!-- Verbatim Explore Gallery Card Structure -->
+              <article class="group bg-light-surface-container-lowest border border-light-outline-variant rounded-xs p-gutter-md">
+                <div class="relative aspect-[3/4] overflow-hidden bg-light-surface-container mb-gutter-md">
+                  <img id="gallery-preview-img" src="images/image_2.png" alt="Gallery card preview" class="w-full h-full object-cover">
+                  <button type="button" aria-label="Save to favourites" class="absolute top-3 right-3 w-9 h-9 rounded-full bg-warm-white border border-light-outline-variant flex items-center justify-center text-burgundy">
+                    <span class="material-symbols-outlined">favorite</span>
+                  </button>
+                </div>
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <h3 id="preview-title" class="font-headline text-headline-sm text-burgundy" data-design-text-token="headline-sm">Whispers in Sienna</h3>
+                  <span id="preview-category" class="font-mono text-mono-sm text-light-on-surface-variant uppercase shrink-0" data-design-text-token="mono-sm">Abstract</span>
+                </div>
+                <p class="font-body text-body-sm text-light-on-surface-variant mt-0.5" data-design-text-token="body-sm">Ayesha Khan</p>
+                <div class="mt-gutter-md pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between gap-gutter-sm">
+                  <span id="preview-price" class="font-mono text-mono-md tabular-nums text-espresso" data-design-text-token="mono-md">PKR 24,500</span>
+                  <span class="font-label text-label-md text-burgundy shrink-0" data-design-text-token="label-md">View Artwork</span>
+                </div>
+              </article>
+
+              <p class="font-body text-body-sm text-light-on-surface-variant text-pretty" data-design-text-token="body-sm">
+                This is how your piece will appear to collectors browsing the Explore Gallery collection.
+              </p>
+            </section>
+
+            <!-- Helpful Information Panel -->
+            <aside aria-label="Studio Management Tip" class="bg-dusty-rose/35 border border-dusty-rose rounded-xs p-gutter-lg flex flex-col gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm text-burgundy">
+                <span class="material-symbols-outlined" aria-hidden="true">info</span>
+                <h2 class="font-headline text-headline-sm text-burgundy" data-design-text-token="headline-sm">Managing Your Artworks</h2>
+              </div>
+              <p class="font-body text-body-sm text-espresso text-pretty" data-design-text-token="body-sm">
+                Once published or saved as a draft, you can update pricing, availability, or studio photography anytime from the <strong>My Artworks</strong> section in your dashboard.
+              </p>
+            </aside>
+
+          </div>
+
+        </div>
+
+      </main>
+
+    </div>
+
+  </div>
+
+  <script>
+    function syncPreview() {
+      const title = document.getElementById('input-title').value.trim() || 'Untitled Artwork';
+      const category = document.getElementById('input-category').value || 'Abstract';
+      const rawPrice = Number(document.getElementById('input-price').value) || 0;
+
+      document.getElementById('preview-title').textContent = title;
+      document.getElementById('preview-category').textContent = category;
+      document.getElementById('preview-price').textContent = 'PKR ' + rawPrice.toLocaleString('en-US');
+    }
+
+    function handleFileSelect(input) {
+      if (input.files && input.files[0]) {
+        const file = input.files[0];
+        document.getElementById('upload-filename').textContent = file.name;
+        document.getElementById('upload-status-badge').textContent = 'Selected';
+        const reader = new FileReader();
+        reader.onload = function (e) {
+          document.getElementById('upload-preview-img').src = e.target.result;
+          document.getElementById('gallery-preview-img').src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+      }
+    }
+
+    function handleAction(mode) {
+      const feedback = document.getElementById('action-feedback');
+      if (mode === 'draft') {
+        feedback.textContent = 'Saved to My Artworks as a private draft';
+      } else {
+        feedback.textContent = 'Published to ARTVISTA Explore Gallery';
+      }
+    }
+  </script>
+
+
+</body></html>

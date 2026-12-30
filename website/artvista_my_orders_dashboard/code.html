@@ -1,0 +1,599 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Orders — Collector Dashboard — ARTVISTA</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'warm-white': '#F8F4F1',
+        'dusty-rose': '#D9B8B5',
+        'on-dusty-rose': '#39302F',
+        'burgundy': '#783F4B',
+        'on-burgundy': '#F8F4F1',
+        'terracotta': '#C77C68',
+        'on-terracotta': '#2F2727',
+        'espresso': '#39302F',
+        'light-primary': '#783F4B',
+        'light-on-primary': '#F8F4F1',
+        'light-primary-container': '#D9B8B5',
+        'light-on-primary-container': '#39302F',
+        'light-secondary': '#C77C68',
+        'light-on-secondary': '#2F2727',
+        'light-background': '#F8F4F1',
+        'light-on-background': '#39302F',
+        'light-surface': '#F8F4F1',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F3ECE8',
+        'light-surface-container': '#EDE4DF',
+        'light-on-surface': '#39302F',
+        'light-on-surface-variant': '#665A58',
+        'light-outline': '#766967',
+        'light-outline-variant': '#DDD3CE',
+        'dark-primary': '#D9B8B5',
+        'dark-on-primary': '#39302F',
+        'dark-background': '#1E1918',
+        'dark-on-background': '#F8F4F1',
+        'dark-surface': '#1E1918',
+        'dark-on-surface': '#F8F4F1',
+        'dark-on-surface-variant': '#C9BDBB',
+        'dark-outline': '#8C7F7D',
+        'dark-outline-variant': '#3D3332',
+      },
+      borderRadius: {
+        'none': '0px',
+        'xs': '2px',
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '36px',
+        'page-margin': '64px',
+      },
+      fontFamily: {
+        'display': ['"Cormorant Garamond"', 'sans-serif'],
+        'headline': ['"Cormorant Garamond"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-hero': ['72px', { lineHeight: '76px', letterSpacing: '-1.2px', fontWeight: '500' }],
+        'display-hero-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '500' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-md': ['26px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-sm': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['17px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.8px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '1.4px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-warm-white text-espresso antialiased selection:bg-dusty-rose selection:text-espresso">
+  <div class="min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Left Collector Dashboard Sidebar -->
+    <aside aria-label="Collector Account Navigation" class="w-full lg:w-72 shrink-0 bg-light-surface-container-low border-b lg:border-b-0 lg:border-r border-light-outline-variant flex flex-col justify-between">
+      <div class="flex flex-col">
+
+        <!-- Brand Mark -->
+        <div class="h-20 px-gutter-lg border-b border-light-outline-variant flex items-center justify-between">
+          <a href="../artvista_homepage_editorial/code.html" class="flex items-center gap-gutter-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-burgundy">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <rect x="2" y="4" width="14" height="16" stroke="#783F4B" stroke-width="1.5"></rect>
+              <rect x="8" y="2" width="14" height="16" stroke="#C77C68" stroke-width="1.25"></rect>
+            </svg>
+            <span class="font-headline text-headline-md tracking-wider text-burgundy" data-design-text-token="headline-md">ARTVISTA</span>
+          </a>
+          <span class="font-mono text-mono-sm uppercase text-light-on-surface-variant" data-design-text-token="mono-sm">Collector</span>
+        </div>
+
+        <!-- Signed-in Collector Identity -->
+        <div class="px-gutter-lg py-gutter-lg border-b border-light-outline-variant flex items-center gap-gutter-md">
+          <div class="w-12 h-12 rounded-xs bg-dusty-rose border border-light-outline-variant flex items-center justify-center shrink-0">
+            <span class="font-headline text-headline-md text-burgundy" data-design-text-token="headline-md">ST</span>
+          </div>
+          <div class="flex flex-col min-w-0">
+            <span class="font-headline text-headline-sm text-burgundy" data-design-text-token="headline-sm">Sara Tariq</span>
+            <span class="font-mono text-mono-sm uppercase text-light-on-surface-variant" data-design-text-token="mono-sm">Lahore Collector</span>
+          </div>
+        </div>
+
+        <!-- Sidebar Menu -->
+        <nav aria-label="Collector Dashboard" class="p-gutter-md flex flex-col gap-1.5">
+          <a href="../artvista_login_registration/code.html" class="flex items-center gap-gutter-md px-gutter-md py-3 rounded-xs font-body text-body-md text-espresso hover:bg-light-surface-container hover:text-burgundy transition-colors" data-design-text-token="body-md">
+            <span class="material-symbols-outlined" aria-hidden="true">person</span>
+            <span>My Profile</span>
+          </a>
+          <a href="#top" aria-current="page" class="flex items-center gap-gutter-md px-gutter-md py-3 rounded-xs bg-burgundy text-on-burgundy font-label text-label-lg transition-colors" data-design-text-token="label-lg">
+            <span class="material-symbols-outlined" aria-hidden="true">inventory_2</span>
+            <span>My Orders</span>
+          </a>
+          <a href="../artvista_explore_gallery/code.html" class="flex items-center gap-gutter-md px-gutter-md py-3 rounded-xs font-body text-body-md text-espresso hover:bg-light-surface-container hover:text-burgundy transition-colors" data-design-text-token="body-md">
+            <span class="material-symbols-outlined" aria-hidden="true">favorite_border</span>
+            <span>Wishlist</span>
+          </a>
+          <a href="#top" class="flex items-center gap-gutter-md px-gutter-md py-3 rounded-xs font-body text-body-md text-espresso hover:bg-light-surface-container hover:text-burgundy transition-colors" data-design-text-token="body-md">
+            <span class="material-symbols-outlined" aria-hidden="true">settings</span>
+            <span>Settings</span>
+          </a>
+        </nav>
+
+      </div>
+
+      <!-- Sidebar Footer: Logout -->
+      <div class="p-gutter-md border-t border-light-outline-variant">
+        <a href="../artvista_login_registration/code.html" class="flex items-center gap-gutter-md px-gutter-md py-3 rounded-xs font-body text-body-md text-light-on-surface-variant hover:bg-light-surface-container hover:text-burgundy transition-colors" data-design-text-token="body-md">
+          <span class="material-symbols-outlined" aria-hidden="true">logout</span>
+          <span>Logout</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Dashboard Column -->
+    <div id="top" class="flex-1 flex flex-col min-w-0">
+
+      <!-- Top Utility Bar -->
+      <header class="h-20 px-gutter-lg lg:px-page-margin border-b border-light-outline-variant bg-warm-white flex items-center justify-between gap-gutter-md shrink-0">
+        <div class="flex items-center gap-gutter-md">
+          <span class="w-8 h-px bg-terracotta inline-block" aria-hidden="true"></span>
+          <span class="font-mono text-mono-sm uppercase text-light-on-surface-variant" data-design-text-token="mono-sm">Collector Archive · Order Tracking</span>
+        </div>
+        <div class="flex items-center gap-gutter-lg">
+          <a href="../artvista_explore_gallery/code.html" class="inline-flex items-center gap-gutter-xs font-label text-label-md text-burgundy hover:underline" data-design-text-token="label-md">
+            <span>Explore Gallery</span>
+            <span class="material-symbols-outlined" aria-hidden="true">north_east</span>
+          </a>
+          <a href="../artvista_cart_order/code.html" aria-label="Shopping bag" class="inline-flex items-center justify-center w-9 h-9 rounded-xs text-burgundy hover:bg-light-surface-container-low transition-colors">
+            <span class="material-symbols-outlined">shopping_bag</span>
+          </a>
+        </div>
+      </header>
+
+      <main class="flex-1 px-gutter-lg lg:px-page-margin py-gutter-xl flex flex-col gap-gutter-xl max-w-[1200px] w-full mx-auto">
+
+        <!-- MAIN HEADER -->
+        <section aria-label="Page Header" class="flex flex-col gap-gutter-sm pb-gutter-lg border-b border-light-outline-variant">
+          <h1 class="font-headline text-display-hero-mobile md:text-display-hero text-burgundy text-balance" data-design-text-token="display-hero">
+            Your Orders, Your Collection
+          </h1>
+          <p class="font-body text-body-lg text-espresso text-pretty" data-design-text-token="body-lg">
+            Keep track of the beautiful artworks you&#39;ve chosen.
+          </p>
+        </section>
+
+        <!-- SECTION 1 — ORDER STATISTICS (3 Summary Cards) -->
+        <section aria-label="Order Statistics" class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg">
+
+          <!-- Card 1: Total Orders (Soft Blush) -->
+          <div class="bg-dusty-rose/30 border border-dusty-rose rounded-xs p-gutter-lg flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-mono-sm uppercase text-espresso" data-design-text-token="mono-sm">Total Orders</span>
+              <span class="material-symbols-outlined text-burgundy" aria-hidden="true">collections_bookmark</span>
+            </div>
+            <span class="font-headline text-display-hero-mobile text-burgundy tabular-nums" data-design-text-token="headline-lg">5</span>
+            <p class="font-body text-body-sm text-espresso" data-design-text-token="body-sm">Original works acquired since 2025</p>
+          </div>
+
+          <!-- Card 2: Pending Orders (Neutral Surface) -->
+          <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-xs p-gutter-lg flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-mono-sm uppercase text-light-on-surface-variant" data-design-text-token="mono-sm">Pending Orders</span>
+              <span class="material-symbols-outlined text-burgundy" aria-hidden="true">local_shipping</span>
+            </div>
+            <span class="font-headline text-display-hero-mobile text-burgundy tabular-nums" data-design-text-token="headline-lg">2</span>
+            <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">In studio framing or insured transit</p>
+          </div>
+
+          <!-- Card 3: Completed Orders (Soft Neutral Low) -->
+          <div class="bg-light-surface-container-low border border-light-outline-variant rounded-xs p-gutter-lg flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-mono-sm uppercase text-light-on-surface-variant" data-design-text-token="mono-sm">Completed Orders</span>
+              <span class="material-symbols-outlined text-burgundy" aria-hidden="true">verified</span>
+            </div>
+            <span class="font-headline text-display-hero-mobile text-burgundy tabular-nums" data-design-text-token="headline-lg">3</span>
+            <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Delivered with signed certificates</p>
+          </div>
+
+        </section>
+
+        <!-- SECTION 3 — ORDER FILTERS -->
+        <section aria-label="Filter Orders" class="bg-light-surface-container-low border border-light-outline-variant rounded-xs p-gutter-lg">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-gutter-md items-end">
+
+            <!-- Search by Order ID -->
+            <div class="lg:col-span-5 flex flex-col gap-1.5">
+              <label for="order-search" class="font-mono text-mono-sm uppercase text-light-on-surface-variant" data-design-text-token="mono-sm">Search by Order ID</label>
+              <div class="relative flex items-center">
+                <span class="material-symbols-outlined absolute left-3 text-light-on-surface-variant pointer-events-none" aria-hidden="true">search</span>
+                <input id="order-search" type="search" placeholder="e.g. AV-2048 or artwork title..." oninput="filterOrders()" class="w-full h-11 pl-10 pr-4 bg-light-surface-container-lowest border border-light-outline-variant rounded-xs font-body text-body-sm text-espresso placeholder:text-light-on-surface-variant focus:border-burgundy focus:ring-0 transition-colors">
+              </div>
+            </div>
+
+            <!-- Filter by Status -->
+            <div class="lg:col-span-4 flex flex-col gap-1.5">
+              <label for="order-status-filter" class="font-mono text-mono-sm uppercase text-light-on-surface-variant" data-design-text-token="mono-sm">Filter by Status</label>
+              <select id="order-status-filter" onchange="filterOrders()" class="w-full h-11 px-3 bg-light-surface-container-lowest border border-light-outline-variant rounded-xs font-body text-body-sm text-espresso focus:border-burgundy focus:ring-0 transition-colors">
+                <option value="all">All Statuses</option>
+                <option value="In Transit">In Transit</option>
+                <option value="Framing in Studio">Framing in Studio</option>
+                <option value="Delivered">Delivered</option>
+              </select>
+            </div>
+
+            <!-- Sort by Date -->
+            <div class="lg:col-span-3 flex flex-col gap-1.5">
+              <label for="order-sort" class="font-mono text-mono-sm uppercase text-light-on-surface-variant" data-design-text-token="mono-sm">Sort by Date</label>
+              <select id="order-sort" onchange="filterOrders()" class="w-full h-11 px-3 bg-light-surface-container-lowest border border-light-outline-variant rounded-xs font-body text-body-sm text-espresso focus:border-burgundy focus:ring-0 transition-colors">
+                <option value="newest">Newest First</option>
+                <option value="oldest">Oldest First</option>
+              </select>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- SECTION 2 — ORDER HISTORY TABLE -->
+        <section aria-label="Order History" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-xs overflow-hidden">
+          <div class="px-gutter-lg py-gutter-md border-b border-light-outline-variant flex items-center justify-between">
+            <h2 class="font-headline text-headline-md text-burgundy" data-design-text-token="headline-md">Order History</h2>
+            <span id="orders-visible-count" class="font-mono text-mono-sm uppercase text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">5 Orders</span>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-light-outline-variant bg-light-surface-container-low">
+                  <th class="py-3 px-3 font-mono text-mono-sm uppercase text-light-on-surface-variant whitespace-nowrap" data-design-text-token="mono-sm">Order ID</th>
+                  <th class="py-3 px-2 font-mono text-mono-sm uppercase text-light-on-surface-variant whitespace-nowrap" data-design-text-token="mono-sm">Artwork</th>
+                  <th class="py-3 px-3 font-mono text-mono-sm uppercase text-light-on-surface-variant whitespace-nowrap" data-design-text-token="mono-sm">Artwork Name</th>
+                  <th class="py-3 px-3 font-mono text-mono-sm uppercase text-light-on-surface-variant whitespace-nowrap" data-design-text-token="mono-sm">Artist</th>
+                  <th class="py-3 px-3 font-mono text-mono-sm uppercase text-light-on-surface-variant whitespace-nowrap" data-design-text-token="mono-sm">Order Date</th>
+                  <th class="py-3 px-3 font-mono text-mono-sm uppercase text-light-on-surface-variant whitespace-nowrap" data-design-text-token="mono-sm">Total Amount</th>
+                  <th class="py-3 px-3 font-mono text-mono-sm uppercase text-light-on-surface-variant whitespace-nowrap" data-design-text-token="mono-sm">Order Status</th>
+                  <th class="py-3 px-3 font-mono text-mono-sm uppercase text-light-on-surface-variant whitespace-nowrap text-right" data-design-text-token="mono-sm">View Details</th>
+                </tr>
+              </thead>
+              <tbody id="orders-table-body" class="divide-y divide-light-outline-variant">
+
+                <!-- Row 1 -->
+                <tr data-order-row data-id="AV-2048" data-artwork="The Beauty of Becoming" data-artist="Ayesha Khan" data-date="2026-12-18" data-date-label="18 Dec 2026" data-amount="PKR 14,000" data-subtotal="PKR 12,500" data-delivery="PKR 1,500" data-status="In Transit" data-img="../../images/art_of_becoming_interior.jpg" data-city="Lahore" data-address="42-B Gulberg III, Lahore" data-eta="Expected Arrival: 25 Dec 2026" class="hover:bg-light-surface-container-low/60 transition-colors">
+                  <td class="py-3.5 px-3 font-mono text-mono-sm text-espresso whitespace-nowrap" data-design-text-token="mono-sm">#AV-2048</td>
+                  <td class="py-3.5 px-3">
+                    <div class="w-12 h-14 overflow-hidden bg-light-surface-container border border-light-outline-variant">
+                      <img src="images/image_1.png" alt="The Beauty of Becoming" class="w-full h-full object-cover">
+                    </div>
+                  </td>
+                  <td class="py-3.5 px-3 font-headline text-headline-sm text-burgundy" data-design-text-token="headline-sm">The Beauty of Becoming</td>
+                  <td class="py-3.5 px-3 font-body text-body-sm text-espresso whitespace-nowrap" data-design-text-token="body-sm">Ayesha Khan</td>
+                  <td class="py-3.5 px-3 font-mono text-mono-sm text-light-on-surface-variant whitespace-nowrap tabular-nums" data-design-text-token="mono-sm">18 Dec 2026</td>
+                  <td class="py-3.5 px-3 font-mono text-mono-md text-espresso whitespace-nowrap tabular-nums" data-design-text-token="mono-md">PKR 14,000</td>
+                  <td class="py-3.5 px-3 whitespace-nowrap">
+                    <span class="inline-block px-2.5 py-1 rounded-xs bg-dusty-rose/45 border border-dusty-rose font-mono text-mono-sm uppercase text-espresso" data-design-text-token="mono-sm">In Transit</span>
+                  </td>
+                  <td class="py-3.5 px-3 text-right whitespace-nowrap">
+                    <button type="button" onclick="selectOrderRow(this)" class="font-label text-label-md text-burgundy hover:underline" data-design-text-token="label-md">View Details</button>
+                  </td>
+                </tr>
+
+                <!-- Row 2 -->
+                <tr data-order-row data-id="AV-2041" data-artwork="Whispers in Sienna" data-artist="Zoya Siddiqui" data-date="2026-12-10" data-date-label="10 Dec 2026" data-amount="PKR 26,000" data-subtotal="PKR 24,500" data-delivery="PKR 1,500" data-status="Framing in Studio" data-img="../../images/featured_1.jpg" data-city="Lahore" data-address="42-B Gulberg III, Lahore" data-eta="Archival Walnut Framing in Progress" class="hover:bg-light-surface-container-low/60 transition-colors">
+                  <td class="py-3.5 px-3 font-mono text-mono-sm text-espresso whitespace-nowrap" data-design-text-token="mono-sm">#AV-2041</td>
+                  <td class="py-3.5 px-3">
+                    <div class="w-12 h-14 overflow-hidden bg-light-surface-container border border-light-outline-variant">
+                      <img src="images/image_2.png" alt="Whispers in Sienna" class="w-full h-full object-cover">
+                    </div>
+                  </td>
+                  <td class="py-3.5 px-3 font-headline text-headline-sm text-burgundy" data-design-text-token="headline-sm">Whispers in Sienna</td>
+                  <td class="py-3.5 px-3 font-body text-body-sm text-espresso whitespace-nowrap" data-design-text-token="body-sm">Zoya Siddiqui</td>
+                  <td class="py-3.5 px-3 font-mono text-mono-sm text-light-on-surface-variant whitespace-nowrap tabular-nums" data-design-text-token="mono-sm">10 Dec 2026</td>
+                  <td class="py-3.5 px-3 font-mono text-mono-md text-espresso whitespace-nowrap tabular-nums" data-design-text-token="mono-md">PKR 26,000</td>
+                  <td class="py-3.5 px-3 whitespace-nowrap">
+                    <span class="inline-block px-2.5 py-1 rounded-xs bg-burgundy/10 border border-burgundy/25 font-mono text-mono-sm uppercase text-burgundy" data-design-text-token="mono-sm">Framing in Studio</span>
+                  </td>
+                  <td class="py-3.5 px-3 text-right whitespace-nowrap">
+                    <button type="button" onclick="selectOrderRow(this)" class="font-label text-label-md text-burgundy hover:underline" data-design-text-token="label-md">View Details</button>
+                  </td>
+                </tr>
+
+                <!-- Row 3 -->
+                <tr data-order-row data-id="AV-2034" data-artwork="Sunlit Arches" data-artist="Bilal Mahmood" data-date="2026-11-22" data-date-label="22 Nov 2026" data-amount="PKR 33,500" data-subtotal="PKR 32,000" data-delivery="PKR 1,500" data-status="Delivered" data-img="../../images/featured_2.jpg" data-city="Lahore" data-address="42-B Gulberg III, Lahore" data-eta="Delivered on 27 Nov 2026" class="hover:bg-light-surface-container-low/60 transition-colors">
+                  <td class="py-3.5 px-3 font-mono text-mono-sm text-espresso whitespace-nowrap" data-design-text-token="mono-sm">#AV-2034</td>
+                  <td class="py-3.5 px-3">
+                    <div class="w-12 h-14 overflow-hidden bg-light-surface-container border border-light-outline-variant">
+                      <img src="images/image_3.png" alt="Sunlit Arches" class="w-full h-full object-cover">
+                    </div>
+                  </td>
+                  <td class="py-3.5 px-3 font-headline text-headline-sm text-burgundy" data-design-text-token="headline-sm">Sunlit Arches</td>
+                  <td class="py-3.5 px-3 font-body text-body-sm text-espresso whitespace-nowrap" data-design-text-token="body-sm">Bilal Mahmood</td>
+                  <td class="py-3.5 px-3 font-mono text-mono-sm text-light-on-surface-variant whitespace-nowrap tabular-nums" data-design-text-token="mono-sm">22 Nov 2026</td>
+                  <td class="py-3.5 px-3 font-mono text-mono-md text-espresso whitespace-nowrap tabular-nums" data-design-text-token="mono-md">PKR 33,500</td>
+                  <td class="py-3.5 px-3 whitespace-nowrap">
+                    <span class="inline-block px-2.5 py-1 rounded-xs bg-light-surface-container border border-light-outline-variant font-mono text-mono-sm uppercase text-espresso" data-design-text-token="mono-sm">Delivered</span>
+                  </td>
+                  <td class="py-3.5 px-3 text-right whitespace-nowrap">
+                    <button type="button" onclick="selectOrderRow(this)" class="font-label text-label-md text-burgundy hover:underline" data-design-text-token="label-md">View Details</button>
+                  </td>
+                </tr>
+
+                <!-- Row 4 -->
+                <tr data-order-row data-id="AV-2019" data-artwork="Stillness in Blush" data-artist="Amina Tariq" data-date="2026-10-14" data-date-label="14 Oct 2026" data-amount="PKR 20,000" data-subtotal="PKR 18,500" data-delivery="PKR 1,500" data-status="Delivered" data-img="../../images/featured_3.jpg" data-city="Lahore" data-address="42-B Gulberg III, Lahore" data-eta="Delivered on 19 Oct 2026" class="hover:bg-light-surface-container-low/60 transition-colors">
+                  <td class="py-3.5 px-3 font-mono text-mono-sm text-espresso whitespace-nowrap" data-design-text-token="mono-sm">#AV-2019</td>
+                  <td class="py-3.5 px-3">
+                    <div class="w-12 h-14 overflow-hidden bg-light-surface-container border border-light-outline-variant">
+                      <img src="images/image_4.png" alt="Stillness in Blush" class="w-full h-full object-cover">
+                    </div>
+                  </td>
+                  <td class="py-3.5 px-3 font-headline text-headline-sm text-burgundy" data-design-text-token="headline-sm">Stillness in Blush</td>
+                  <td class="py-3.5 px-3 font-body text-body-sm text-espresso whitespace-nowrap" data-design-text-token="body-sm">Amina Tariq</td>
+                  <td class="py-3.5 px-3 font-mono text-mono-sm text-light-on-surface-variant whitespace-nowrap tabular-nums" data-design-text-token="mono-sm">14 Oct 2026</td>
+                  <td class="py-3.5 px-3 font-mono text-mono-md text-espresso whitespace-nowrap tabular-nums" data-design-text-token="mono-md">PKR 20,000</td>
+                  <td class="py-3.5 px-3 whitespace-nowrap">
+                    <span class="inline-block px-2.5 py-1 rounded-xs bg-light-surface-container border border-light-outline-variant font-mono text-mono-sm uppercase text-espresso" data-design-text-token="mono-sm">Delivered</span>
+                  </td>
+                  <td class="py-3.5 px-3 text-right whitespace-nowrap">
+                    <button type="button" onclick="selectOrderRow(this)" class="font-label text-label-md text-burgundy hover:underline" data-design-text-token="label-md">View Details</button>
+                  </td>
+                </tr>
+
+                <!-- Row 5 -->
+                <tr data-order-row data-id="AV-2007" data-artwork="Misty Ridge at Dawn" data-artist="Hamza Qureshi" data-date="2026-09-03" data-date-label="03 Sep 2026" data-amount="PKR 30,500" data-subtotal="PKR 29,000" data-delivery="PKR 1,500" data-status="Delivered" data-img="../../images/cat_landscapes.jpg" data-city="Lahore" data-address="42-B Gulberg III, Lahore" data-eta="Delivered on 08 Sep 2026" class="hover:bg-light-surface-container-low/60 transition-colors">
+                  <td class="py-3.5 px-3 font-mono text-mono-sm text-espresso whitespace-nowrap" data-design-text-token="mono-sm">#AV-2007</td>
+                  <td class="py-3.5 px-3">
+                    <div class="w-12 h-14 overflow-hidden bg-light-surface-container border border-light-outline-variant">
+                      <img src="images/image_5.png" alt="Misty Ridge at Dawn" class="w-full h-full object-cover">
+                    </div>
+                  </td>
+                  <td class="py-3.5 px-3 font-headline text-headline-sm text-burgundy" data-design-text-token="headline-sm">Misty Ridge at Dawn</td>
+                  <td class="py-3.5 px-3 font-body text-body-sm text-espresso whitespace-nowrap" data-design-text-token="body-sm">Hamza Qureshi</td>
+                  <td class="py-3.5 px-3 font-mono text-mono-sm text-light-on-surface-variant whitespace-nowrap tabular-nums" data-design-text-token="mono-sm">03 Sep 2026</td>
+                  <td class="py-3.5 px-3 font-mono text-mono-md text-espresso whitespace-nowrap tabular-nums" data-design-text-token="mono-md">PKR 30,500</td>
+                  <td class="py-3.5 px-3 whitespace-nowrap">
+                    <span class="inline-block px-2.5 py-1 rounded-xs bg-light-surface-container border border-light-outline-variant font-mono text-mono-sm uppercase text-espresso" data-design-text-token="mono-sm">Delivered</span>
+                  </td>
+                  <td class="py-3.5 px-3 text-right whitespace-nowrap">
+                    <button type="button" onclick="selectOrderRow(this)" class="font-label text-label-md text-burgundy hover:underline" data-design-text-token="label-md">View Details</button>
+                  </td>
+                </tr>
+
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- SECTION 4 — ORDER DETAILS -->
+        <section id="order-details-panel" aria-label="Selected Order Details" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-xs p-gutter-lg lg:p-gutter-xl flex flex-col gap-gutter-lg">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm pb-gutter-md border-b border-light-outline-variant">
+            <div class="flex items-center gap-gutter-md">
+              <span class="w-8 h-px bg-terracotta inline-block" aria-hidden="true"></span>
+              <h2 class="font-headline text-headline-md text-burgundy" data-design-text-token="headline-md">
+                Order Details · <span id="detail-order-id">#AV-2048</span>
+              </h2>
+            </div>
+            <span id="detail-status-badge" class="inline-block px-3 py-1 rounded-xs bg-dusty-rose/45 border border-dusty-rose font-mono text-mono-sm uppercase text-espresso w-fit" data-design-text-token="mono-sm">
+              In Transit
+            </span>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+
+            <!-- Artwork Thumbnail & Title -->
+            <div class="lg:col-span-5 flex items-start gap-gutter-lg">
+              <div class="w-28 sm:w-32 aspect-[3/4] shrink-0 overflow-hidden bg-light-surface-container border border-light-outline-variant">
+                <img id="detail-img" src="images/image_1.png" alt="The Beauty of Becoming" class="w-full h-full object-cover">
+              </div>
+              <div class="flex flex-col gap-1.5">
+                <span class="font-mono text-mono-sm uppercase text-light-on-surface-variant" data-design-text-token="mono-sm">Original 1 of 1</span>
+                <h3 id="detail-artwork" class="font-headline text-headline-md text-burgundy" data-design-text-token="headline-md">The Beauty of Becoming</h3>
+                <p id="detail-artist" class="font-body text-body-md text-espresso" data-design-text-token="body-md">Ayesha Khan</p>
+                <p id="detail-date" class="font-mono text-mono-sm text-light-on-surface-variant mt-1" data-design-text-token="mono-sm">Ordered 18 Dec 2026</p>
+              </div>
+            </div>
+
+            <!-- Delivery Information -->
+            <div class="lg:col-span-3 flex flex-col gap-gutter-sm border-t lg:border-t-0 lg:border-l border-light-outline-variant pt-gutter-md lg:pt-0 lg:pl-gutter-lg">
+              <span class="font-mono text-mono-sm uppercase text-light-on-surface-variant" data-design-text-token="mono-sm">Delivery Information</span>
+              <p class="font-body text-body-md text-espresso" data-design-text-token="body-md">Sara Tariq</p>
+              <p id="detail-address" class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">42-B Gulberg III, Lahore</p>
+              <p id="detail-eta" class="font-mono text-mono-sm text-burgundy mt-1 text-balance" data-design-text-token="mono-sm">Expected Arrival: 25 Dec 2026</p>
+            </div>
+
+            <!-- Order Summary -->
+            <div class="lg:col-span-4 bg-dusty-rose/30 border border-dusty-rose rounded-xs p-gutter-md flex flex-col gap-gutter-sm">
+              <span class="font-mono text-mono-sm uppercase text-espresso" data-design-text-token="mono-sm">Order Summary</span>
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span class="font-body text-body-sm text-espresso" data-design-text-token="body-sm">Artwork</span>
+                <span id="detail-subtotal" class="font-mono text-mono-sm tabular-nums text-espresso shrink-0" data-design-text-token="mono-sm">PKR 12,500</span>
+              </div>
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span class="font-body text-body-sm text-espresso" data-design-text-token="body-sm">Delivery</span>
+                <span id="detail-delivery" class="font-mono text-mono-sm tabular-nums text-espresso shrink-0" data-design-text-token="mono-sm">PKR 1,500</span>
+              </div>
+              <div class="pt-gutter-xs border-t border-burgundy/20 flex items-center justify-between gap-gutter-sm">
+                <span class="font-label text-label-md text-burgundy" data-design-text-token="label-md">Total</span>
+                <span id="detail-total" class="font-mono text-mono-md tabular-nums text-burgundy shrink-0" data-design-text-token="mono-md">PKR 14,000</span>
+              </div>
+            </div>
+
+          </div>
+        </section>
+
+      </main>
+
+      <!-- SECTION 5 — FOOTER (Verbatim Shell Parity) -->
+      <footer id="about" class="bg-espresso text-warm-white mt-auto">
+        <div class="max-w-[1440px] mx-auto px-gutter-lg lg:px-page-margin py-gutter-xl">
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-xl pb-gutter-xl border-b border-dark-outline-variant">
+
+            <div class="md:col-span-5 flex flex-col gap-gutter-md">
+              <a href="../artvista_homepage_editorial/code.html" class="flex items-center gap-gutter-sm">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <rect x="2" y="4" width="14" height="16" stroke="#D9B8B5" stroke-width="1.5"></rect>
+                  <rect x="8" y="2" width="14" height="16" stroke="#C77C68" stroke-width="1.25"></rect>
+                </svg>
+                <span class="font-headline text-headline-md tracking-wider text-warm-white" data-design-text-token="headline-md">ARTVISTA</span>
+              </a>
+              <p class="font-body text-body-md text-dark-on-surface-variant max-w-sm" data-design-text-token="body-md">
+                An independent contemporary art gallery connecting thoughtful collectors with original paintings, tactile works, and emerging studio voices.
+              </p>
+            </div>
+
+            <div class="md:col-span-4 grid grid-cols-2 gap-gutter-lg">
+              <div class="flex flex-col gap-gutter-sm">
+                <h3 class="font-mono text-mono-sm uppercase text-dusty-rose mb-gutter-xs" data-design-text-token="mono-sm">Gallery</h3>
+                <a href="../artvista_explore_gallery/code.html" class="font-body text-body-sm text-warm-white hover:text-dusty-rose transition-colors" data-design-text-token="body-sm">Explore Gallery</a>
+                <a href="../artvista_artists_directory/code.html" class="font-body text-body-sm text-warm-white hover:text-dusty-rose transition-colors" data-design-text-token="body-sm">Discover Artists</a>
+              </div>
+              <div class="flex flex-col gap-gutter-sm">
+                <h3 class="font-mono text-mono-sm uppercase text-dusty-rose mb-gutter-xs" data-design-text-token="mono-sm">Studio</h3>
+                <a href="#about" class="font-body text-body-sm text-warm-white hover:text-dusty-rose transition-colors" data-design-text-token="body-sm">About Us</a>
+                <a href="../artvista_artist_profile_ayesha_khan/code.html" class="font-body text-body-sm text-warm-white hover:text-dusty-rose transition-colors" data-design-text-token="body-sm">Contact</a>
+              </div>
+            </div>
+
+            <div class="md:col-span-3 flex flex-col gap-gutter-sm md:items-end">
+              <h3 class="font-mono text-mono-sm uppercase text-dusty-rose mb-gutter-xs" data-design-text-token="mono-sm">Follow</h3>
+              <div class="flex items-center gap-gutter-md">
+                <a href="https://www.instagram.com/" aria-label="ARTVISTA on Instagram" class="w-9 h-9 rounded-xs border border-dark-outline-variant flex items-center justify-center text-warm-white hover:border-dusty-rose hover:text-dusty-rose transition-colors">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                    <rect x="2" y="2" width="20" height="20" rx="5"></rect>
+                    <circle cx="12" cy="12" r="4"></circle>
+                    <circle cx="17.5" cy="6.5" r="1"></circle>
+                  </svg>
+                </a>
+                <a href="https://www.pinterest.com/" aria-label="ARTVISTA on Pinterest" class="w-9 h-9 rounded-xs border border-dark-outline-variant flex items-center justify-center text-warm-white hover:border-dusty-rose hover:text-dusty-rose transition-colors">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                    <circle cx="12" cy="12" r="9"></circle>
+                    <path d="M10 17l1.5-6M9.5 11.5c0-1.5 1.2-2.5 2.7-2.5 1.7 0 2.8 1.1 2.8 2.7 0 1.8-1 3.3-2.5 3.3-.8 0-1.4-.4-1.6-1"></path>
+                  </svg>
+                </a>
+                <a href="https://x.com/" aria-label="ARTVISTA on X" class="w-9 h-9 rounded-xs border border-dark-outline-variant flex items-center justify-center text-warm-white hover:border-dusty-rose hover:text-dusty-rose transition-colors">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                    <path d="M4 4l16 16M20 4L4 20"></path>
+                  </svg>
+                </a>
+              </div>
+            </div>
+
+          </div>
+
+          <div class="pt-gutter-lg flex flex-col sm:flex-row items-center justify-between gap-gutter-md">
+            <p class="font-mono text-mono-sm text-dark-on-surface-variant" data-design-text-token="mono-sm">
+              © 2026 ARTVISTA. All rights reserved.
+            </p>
+            <p class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">
+              Curated Contemporary Art · Lahore &amp; Karachi
+            </p>
+          </div>
+        </div>
+      </footer>
+
+    </div>
+
+  </div>
+
+  <script>
+    function filterOrders() {
+      const query = document.getElementById('order-search').value.trim().toLowerCase();
+      const statusFilter = document.getElementById('order-status-filter').value;
+      const sortOrder = document.getElementById('order-sort').value;
+
+      const tbody = document.getElementById('orders-table-body');
+      const rows = Array.from(tbody.querySelectorAll('[data-order-row]'));
+      let visible = 0;
+
+      rows.forEach(function (row) {
+        const id = row.getAttribute('data-id').toLowerCase();
+        const artwork = row.getAttribute('data-artwork').toLowerCase();
+        const artist = row.getAttribute('data-artist').toLowerCase();
+        const status = row.getAttribute('data-status');
+
+        const matchesQuery = !query || id.includes(query) || artwork.includes(query) || artist.includes(query);
+        const matchesStatus = statusFilter === 'all' || status === statusFilter;
+
+        if (matchesQuery && matchesStatus) {
+          row.hidden = false;
+          visible++;
+        } else {
+          row.hidden = true;
+        }
+      });
+
+      rows.sort(function (a, b) {
+        const dateA = a.getAttribute('data-date');
+        const dateB = b.getAttribute('data-date');
+        return sortOrder === 'oldest' ? dateA.localeCompare(dateB) : dateB.localeCompare(dateA);
+      });
+
+      rows.forEach(function (row) {
+        tbody.appendChild(row);
+      });
+
+      document.getElementById('orders-visible-count').textContent = visible + (visible === 1 ? ' Order' : ' Orders');
+    }
+
+    function selectOrderRow(btn) {
+      const row = btn.closest('[data-order-row]');
+      document.getElementById('detail-order-id').textContent = '#' + row.getAttribute('data-id');
+      document.getElementById('detail-status-badge').textContent = row.getAttribute('data-status');
+      document.getElementById('detail-img').src = row.getAttribute('data-img');
+      document.getElementById('detail-img').alt = row.getAttribute('data-artwork');
+      document.getElementById('detail-artwork').textContent = row.getAttribute('data-artwork');
+      document.getElementById('detail-artist').textContent = row.getAttribute('data-artist');
+      document.getElementById('detail-date').textContent = 'Ordered ' + row.getAttribute('data-date-label');
+      document.getElementById('detail-address').textContent = row.getAttribute('data-address');
+      document.getElementById('detail-eta').textContent = row.getAttribute('data-eta');
+      document.getElementById('detail-subtotal').textContent = row.getAttribute('data-subtotal');
+      document.getElementById('detail-delivery').textContent = row.getAttribute('data-delivery');
+      document.getElementById('detail-total').textContent = row.getAttribute('data-amount');
+      document.getElementById('order-details-panel').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+  </script>
+
+
+</body></html>
